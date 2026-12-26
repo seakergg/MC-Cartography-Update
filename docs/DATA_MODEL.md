@@ -14,23 +14,23 @@ The upgrade method validates the exact next-tier ingredient before returning a n
 
 ## Serialization status
 
-The codec now supports deterministic round-trip serialization for the domain model and rejects malformed or unsupported data. It is **not yet connected to Minecraft ItemStack data components**; the in-game adapter, registry entries, and item persistence are still pending.
-
+The codec supports deterministic round-trip serialization for the domain model and rejects malformed or unsupported data. The item adapter stores the encoded payload in a registered ItemStack data component. The player-facing screen, map-item conversion, and Cartography Table interaction remain pending.
 
 ## Map and waypoint operations (0.3.2)
 
-The immutable domain API now supports:
+The immutable domain API supports:
 - finding a stored map by ID;
 - renaming and removing maps;
 - adding and removing named waypoints on a map;
 - rejecting duplicate waypoint names case-insensitively;
 - preserving the original value when an operation returns an updated copy.
 
-These methods are domain operations only. The in-game screen, map-item conversion, and Cartography Table interaction remain separate integration work.
-
-
 ## Item-level operations (0.3.3)
 
-The Map Book item adapter now exposes single-call operations for reading its tier, adding/removing maps, renaming maps, adding/removing waypoints, and upgrading to the next tier. Each operation validates by creating a new immutable domain value before replacing the stack's data component. Failed validation therefore leaves the stack component unchanged.
+The Map Book item adapter exposes single-call operations for reading its tier, adding/removing maps, renaming maps, adding/removing waypoints, and upgrading to the next tier. Each operation validates by creating a new immutable domain value before replacing the stack's data component. Failed validation therefore leaves the stack component unchanged.
 
-This is an item/data integration layer, not yet a player-facing screen or crafting-table interaction.
+This is an item/data integration layer, not yet a player-facing screen or Cartography Table interaction.
+
+## Waypoint name consistency (0.3.5)
+
+Waypoint names are unique without regard to letter case, including when a Map Book payload is decoded from saved data. Removal also matches names without regard to case. This keeps data loaded from storage subject to the same uniqueness rule as data added through the API.
