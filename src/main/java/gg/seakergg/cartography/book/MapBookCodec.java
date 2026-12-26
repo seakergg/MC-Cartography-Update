@@ -1,0 +1,119 @@
+package gg.seakergg.cartography.book;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Deterministic, versioned codec for MapBookContents.
+ *
+ * This codec is a tested serialization boundary for the domain model. It is
+ * not yet wired to Minecraft ItemStack components; that adapter is a separate
+ * integration task.
+ */
+public final class MapBookCodec {
+    private static final int MAGIC = 0x43415254; // "CART"
+    private static final int MAX_PAYLOAD_BYTES = 16 * 1024 * 1024;
+    private static final int MAX_MAPS = 1_000_000;
+    private static final int MAX_WAYPOINTS_PER_MAP = 100_000;
+    private static final int MAX_STRING_BYTES = 32_768;
+
+    private MapBookCodec() {}
+
+    public static byte[] encode(MapBookContents contents) throws IOException {
+        if (contents == null) throw new IllegalArgumentException("contents is required");
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(bytes)) {
+            out.writeInt(MAGIC);
+            out.writeInt(contents.dataVersion());
+            out.writeByte(contents.tier().ordinal());
+            out.writeInt(contents.maps().size());
+            for (MapBookContents.MapEntry map : contents.maps()) {
+                writeString(out, map.mapId());
+                writeString(out, map.displayName());
+                out.writeByte(map.scale());
+                out.writeInt(map.waypoints().size());
+                for (MapBookContents.Waypoint point : map.waypoints()) {
+                    writeString(out, point.name());
+                    writeString(out, point.dimension());
+                    out.writeInt(point.x());
+                    out.writeInt(point.y());
+                    out.writeInt(point.z());
+                    out.writeInt(point.colorRgb());
+                }
+            }
+        }
+        byte[] result = bytes.toByteArray();
+        if (result.length > MAX_PAYLOAD_BYTES) {
+            throw new IOException("Map Book data exceeds the safe payload limit");
+        }
+        return result;
+    }
+
+    public static MapBookContents decode(byte[] payload) throws IOException {
+        if (payload == null || payload.length == 0 || payload.length > MAX_PAYLOAD_BYTES) {
+            throw new IOException("Invalid Map Book payload size");
+        }
+        try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(payload))) {
+            if (in.readInt() != MAGIC) throw new IOException("Invalid Map Book data signature");
+            int version = in.readInt();
+            if (version != MapBookContents.CURRENT_DATA_VERSION) {
+                throw new IOException("Unsupported Map Book data version: " + version);
+            }
+            int tierOrdinal = in.readUnsignedByte();
+            BookTier[] tiers = BookTier.values();
+            if (tierOrdinal >= tiers.length) throw new IOException("Unknown Map Book tier");
+            BookTier tier = tiers[tierOrdinal];
+
+            int mapCount = in.readInt();
+            if (mapCount < 0 || mapCount > MAX_MAPS) throw new IOException("Invalid map count");
+            List<MapBookContents.MapEntry> maps = new ArrayList<>(Math.min(mapCount, 4096));
+            for (int i = 0; i < mapCount; i++) {
+                String mapId = readString(in);
+                String displayName = readString(in);
+                int scale = in.readUnsignedByte();
+                int waypointCount = in.readInt();
+                if (waypointCount < 0 || waypointCount > MAX_WAYPOINTS_PER_MAP) {
+                    throw new IOException("Invalid waypoint count");
+                }
+                List<MapBookContents.Waypoint> points = new ArrayList<>(Math.min(waypointCount, 1024));
+                for (int j = 0; j < waypointCount; j++) {
+                    points.add(new MapBookContents.Waypoint(
+                            readString(in), readString(in),
+                            in.readInt(), in.readInt(), in.readInt(), in.readInt()));
+                }
+                maps.add(new MapBookContents.MapEntry(mapId, displayName, scale, points));
+            }
+            if (in.available() != 0) throw new IOException("Unexpected trailing Map Book data");
+            try {
+                return new MapBookContents(version, tier, maps);
+            } catch (IllegalArgumentException ex) {
+                throw new IOException("Map Book data violates content rules", ex);
+            }
+        } catch (IllegalArgumentException ex) {
+            throw new IOException("Invalid Map Book data", ex);
+        }
+    }
+
+    private static void writeString(DataOutputStream out, String value) throws IOException {
+        byte[] encoded = value.getBytes(StandardCharsets.UTF_8);
+        if (encoded.length > MAX_STRING_BYTES) throw new IOException("Map Book string is too long");
+        out.writeInt(encoded.length);
+        out.write(encoded);
+    }
+
+    private static String readString(DataInputStream in) throws IOException {
+        int length = in.readInt();
+        if (length < 0 || length > MAX_STRING_BYTES || length > in.available()) {
+            throw new IOException("Invalid Map Book string length");
+        }
+        byte[] encoded = in.readNBytes(length);
+        if (encoded.length != length) throw new IOException("Truncated Map Book string");
+        return new String(encoded, StandardCharsets.UTF_8);
+    }
+}
