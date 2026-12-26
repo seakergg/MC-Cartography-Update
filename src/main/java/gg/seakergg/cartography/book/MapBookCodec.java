@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
@@ -31,7 +32,8 @@ public final class MapBookCodec {
             throw new IOException("Cannot encode unsupported Map Book data version: " + contents.dataVersion());
         }
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        try (DataOutputStream out = new DataOutputStream(bytes)) {
+        try (DataOutputStream out = new DataOutputStream(
+                new LimitedOutputStream(bytes, MAX_PAYLOAD_BYTES))) {
             out.writeInt(MAGIC);
             out.writeInt(contents.dataVersion());
             out.writeByte(contents.tier().ordinal());
@@ -54,9 +56,7 @@ public final class MapBookCodec {
                 }
             }
         }
-        byte[] result = bytes.toByteArray();
-        if (result.length > MAX_PAYLOAD_BYTES) throw new IOException("Map Book data exceeds the safe payload limit");
-        return result;
+        return bytes.toByteArray();
     }
 
     public static MapBookContents decode(byte[] payload) throws IOException {
@@ -103,6 +103,39 @@ public final class MapBookCodec {
             }
         } catch (IllegalArgumentException ex) {
             throw new IOException("Invalid Map Book data", ex);
+        }
+    }
+
+    /** Stops oversized payloads while they are being written, before the buffer can grow unbounded. */
+    private static final class LimitedOutputStream extends OutputStream {
+        private final ByteArrayOutputStream target;
+        private final int limit;
+
+        private LimitedOutputStream(ByteArrayOutputStream target, int limit) {
+            this.target = target;
+            this.limit = limit;
+        }
+
+        @Override
+        public void write(int value) throws IOException {
+            ensureCapacity(1);
+            target.write(value);
+        }
+
+        @Override
+        public void write(byte[] data, int offset, int length) throws IOException {
+            if (data == null) throw new NullPointerException("data");
+            if (offset < 0 || length < 0 || length > data.length - offset) {
+                throw new IndexOutOfBoundsException();
+            }
+            ensureCapacity(length);
+            target.write(data, offset, length);
+        }
+
+        private void ensureCapacity(int additional) throws IOException {
+            if (additional > limit - target.size()) {
+                throw new IOException("Map Book data exceeds the safe payload limit");
+            }
         }
     }
 
