@@ -4,26 +4,34 @@
 
 A vanilla-inspired quality-of-life mod focused on map organization, navigation, and exploration.
 
-> Project version **26.5** is the mod's own concept/version label; it does not claim that the Minecraft game version is 26.5.
+> Project version **26.5** is the mod's own concept/version label; the actual Minecraft target is **26.3**.
 
 ## Design pillars
-
 - Preserve the familiar Minecraft visual language.
 - Make maps easier to organize without removing the joy of exploration.
-- Keep upgrades understandable and reversible only where safe.
-- Never lose stored maps, labels, zoom levels, or waypoints during a book upgrade.
+- Keep upgrades sequential and preserve all stored data.
+- Keep the Netherite tier uncapped by a configured gameplay capacity.
 
-## Planned features
+## Implemented foundation
+- Fabric mod scaffold targeting Minecraft Java 26.3.
+- Registered Map Book item with a persistent custom data component.
+- Versioned Map Book codec with validation and payload limits.
+- Six Map Book tier definitions and capacity rules.
+- Immutable operations to add, find, rename, and remove maps.
+- Immutable waypoint add/remove operations with duplicate-name checks.
+- Sequential tier-upgrade domain operation that preserves stored entries.
+- Six 32×32 tier texture assets.
 
-- Tiered Map Book with persistent contents.
-- Cartography Table upgrades.
-- Named and color-coded Map Pins.
-- Inventory sorting and bundle usability improvements.
-- Map Stand, Map Frame, and Map Shelf.
-- Exploration statistics and advancements.
+## Still in development
+- Player-facing Map Book screen and map preview.
+- Converting real Minecraft filled-map stacks into stored map entries.
+- Cartography Table upgrade interaction and ingredient consumption.
+- Dynamic tier-specific item appearance.
+- Map Pin item, recipes, and waypoint sharing.
+- Inventory sorting, bundle improvements, and decorative map blocks.
+- Advancements and multiplayer behavior.
 
-## Current development status
+## Build and release status
+GitHub Actions runs `gradle clean build` on pushes and pull requests. A successful CI build confirms compilation and automated tests; it does **not** by itself confirm that every feature works in a live Minecraft client.
 
-This repository is being initialized from the agreed design. The detailed Map Book upgrade rules and UI behavior are in [the design specification](docs/MAP_BOOK_SPEC.md).
-
-**Important:** this is currently a design/specification milestone, not a playable release. A compiled mod JAR will only be announced after a real build succeeds.
+The project is not yet a complete playable feature release. See [the roadmap](docs/ROADMAP.md) and [Map Book specification](docs/MAP_BOOK_SPEC.md) for scope and progress.
