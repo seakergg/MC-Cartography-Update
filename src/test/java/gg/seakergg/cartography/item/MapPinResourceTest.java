@@ -1,0 +1,41 @@
+package gg.seakergg.cartography.item;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class MapPinResourceTest {
+    @Test
+    void craftingRecipeCreatesOneMapPinFromAnIronIngot() throws IOException {
+        String recipe = readResource("/data/cartography/recipe/map_pin.json");
+        assertTrue(recipe.contains("\"minecraft:crafting_shaped\""));
+        assertTrue(recipe.contains("\"minecraft:iron_ingot\""));
+        assertTrue(recipe.contains("\"cartography:map_pin\""));
+        assertTrue(recipe.contains("\"count\": 1"));
+    }
+
+    @Test
+    void itemDefinitionPointsToTheRegisteredMapPinModel() throws IOException {
+        String definition = readResource("/assets/cartography/items/map_pin.json");
+        String model = readResource("/assets/cartography/models/item/map_pin.json");
+        assertTrue(definition.contains("cartography:item/map_pin"));
+        assertTrue(model.contains("minecraft:item/iron_nugget"));
+    }
+
+    @Test
+    void englishLanguageFileContainsTheMapPinName() throws IOException {
+        String language = readResource("/assets/cartography/lang/en_us.json");
+        assertTrue(language.contains("\"item.cartography.map_pin\": \"Map Pin\""));
+    }
+
+    private static String readResource(String path) throws IOException {
+        try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
+            assertNotNull(stream, "Missing resource: " + path);
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+}
