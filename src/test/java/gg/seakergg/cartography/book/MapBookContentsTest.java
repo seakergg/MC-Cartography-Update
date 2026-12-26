@@ -73,6 +73,21 @@ class MapBookContentsTest {
     }
 
     @Test
+    void usesTheSameUnicodeNormalizationForAddDuplicateDetectionAndRemoval() {
+        String composedCapital = "\u0130";
+        String decomposedLower = "i\u0307";
+        var first = new MapBookContents.Waypoint(
+                composedCapital, "minecraft:overworld", 0, 64, 0, 0xFFFFFF);
+        var duplicate = new MapBookContents.Waypoint(
+                decomposedLower, "minecraft:overworld", 1, 64, 1, 0x00FF00);
+        var map = new MapBookContents.MapEntry("map:unicode", "Unicode", 0, List.of(first));
+        assertThrows(IllegalArgumentException.class, () -> map.addWaypoint(duplicate));
+        assertTrue(map.removeWaypoint(decomposedLower).waypoints().isEmpty());
+        assertThrows(IllegalArgumentException.class, () ->
+                new MapBookContents.MapEntry("map:duplicate", "Unicode", 0, List.of(first, duplicate)));
+    }
+
+    @Test
     void enforcesCapacityAtEveryTier() {
         var book = MapBookContents.empty();
         for (int i = 0; i < BookTier.LEATHER.capacity(); i++) {
