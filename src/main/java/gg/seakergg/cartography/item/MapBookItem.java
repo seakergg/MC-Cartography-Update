@@ -20,6 +20,7 @@ public final class MapBookItem extends Item {
     }
 
     public static MapBookContents getContents(ItemStack stack) {
+        requireMapBook(stack);
         String encoded = stack.get(MapBookComponents.MAP_BOOK_DATA);
         if (encoded == null || encoded.isBlank()) return MapBookContents.empty();
         try {
@@ -31,7 +32,7 @@ public final class MapBookItem extends Item {
 
     /** Replaces the complete contents in one component update. */
     public static void setContents(ItemStack stack, MapBookContents contents) {
-        if (stack.isEmpty()) throw new IllegalArgumentException("A Map Book stack is required");
+        requireMapBook(stack);
         if (contents == null) throw new IllegalArgumentException("Map Book contents are required");
         try {
             stack.set(MapBookComponents.MAP_BOOK_DATA,
@@ -69,6 +70,12 @@ public final class MapBookItem extends Item {
     /** Upgrades only after validation and writes the new tier while preserving all entries. */
     public static void upgrade(ItemStack stack, String ingredientItemId) {
         setContents(stack, getContents(stack).upgrade(ingredientItemId));
+    }
+
+    private static void requireMapBook(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || !(stack.getItem() instanceof MapBookItem)) {
+            throw new IllegalArgumentException("A non-empty Map Book stack is required");
+        }
     }
 
     private static String encodeDefaultContents() {
