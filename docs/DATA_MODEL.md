@@ -15,3 +15,15 @@ The upgrade method validates the exact next-tier ingredient before returning a n
 ## Serialization status
 
 The codec now supports deterministic round-trip serialization for the domain model and rejects malformed or unsupported data. It is **not yet connected to Minecraft ItemStack data components**; the in-game adapter, registry entries, and item persistence are still pending.
+
+
+## Map and waypoint operations (0.3.2)
+
+The immutable domain API now supports:
+- finding a stored map by ID;
+- renaming and removing maps;
+- adding and removing named waypoints on a map;
+- rejecting duplicate waypoint names case-insensitively;
+- preserving the original value when an operation returns an updated copy.
+
+These methods are domain operations only. The in-game screen, map-item conversion, and Cartography Table interaction remain separate integration work.
