@@ -1,13 +1,11 @@
 package gg.seakergg.cartography.item;
 
 import gg.seakergg.cartography.CartographyMod;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 /** Item registrations for The Cartography Update. */
@@ -26,8 +24,6 @@ public final class MapBookItems {
     private MapBookItems() {}
 
     public static void initialize() {
-        ItemGroupEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                .register(entries -> entries.accept(MAP_BOOK));
-        CartographyMod.LOGGER.info("Registered Map Book item in Tools & Utilities.");
+        CartographyMod.LOGGER.info("Registered Map Book item.");
     }
 }
