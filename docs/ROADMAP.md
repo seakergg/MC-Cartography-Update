@@ -35,12 +35,14 @@
 - [x] Produce six 32×32 PNG tier texture assets.
 - [ ] Verify and refine the textures at native resolution.
 - [ ] Add dynamic tier-specific item model selection.
-- [ ] Add recipes, language entries, and advancements.
+- [x] Add the initial Map Pin recipe and English language entry.
+- [ ] Add the remaining Map Book recipes and all advancements.
 - [ ] Add the Map Book screen, map list, and map preview.
 - [ ] Connect real filled-map ItemStacks to stored entries.
 
 ## Milestone 5 — wider update features
-- [ ] Map Pins and waypoint naming/color behavior.
+- [x] Register the initial Map Pin item and iron-ingot recipe.
+- [ ] Implement Map Pin waypoint placement, naming, and dye-color behavior.
 - [ ] Inventory sorting.
 - [ ] Bundle usability improvements.
 - [ ] Map Stand, Map Frame, and Map Shelf.
