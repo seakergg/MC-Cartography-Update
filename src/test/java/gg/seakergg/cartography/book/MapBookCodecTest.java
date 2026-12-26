@@ -53,6 +53,38 @@ class MapBookCodecTest {
         assertThrows(IOException.class, () -> MapBookCodec.decode(malformed));
     }
 
+    @Test
+    void rejectsMalformedUtf8InsteadOfSilentlyReplacingCharacters() throws Exception {
+        assertThrows(IOException.class,
+                () -> MapBookCodec.decode(payloadWithInvalidUtf8MapId()));
+    }
+
+    @Test
+    void rejectsMapCountAboveTierCapacityBeforeReadingEntries() throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(bytes)) {
+            out.writeInt(0x43415254);
+            out.writeInt(MapBookContents.CURRENT_DATA_VERSION);
+            out.writeByte(BookTier.LEATHER.ordinal());
+            out.writeInt(BookTier.LEATHER.capacity() + 1);
+        }
+        assertThrows(IOException.class, () -> MapBookCodec.decode(bytes.toByteArray()));
+    }
+
+    private static byte[] payloadWithInvalidUtf8MapId() throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(bytes)) {
+            out.writeInt(0x43415254);
+            out.writeInt(MapBookContents.CURRENT_DATA_VERSION);
+            out.writeByte(BookTier.LEATHER.ordinal());
+            out.writeInt(1);
+            out.writeInt(2);
+            out.writeByte(0xC3);
+            out.writeByte(0x28);
+        }
+        return bytes.toByteArray();
+    }
+
     private static byte[] payloadWithTwoWaypoints(String first, String second) throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(bytes)) {
