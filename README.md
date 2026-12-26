@@ -27,7 +27,8 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Converting real Minecraft filled-map stacks into stored map entries.
 - Cartography Table upgrade interaction and ingredient consumption.
 - Dynamic tier-specific item appearance.
-- Map Pin item, recipes, and waypoint sharing.
+- Registered Map Pin item with a basic iron-ingot crafting recipe (its current icon is a temporary vanilla placeholder).
+- Map Pin waypoint placement, custom 32×32 icon, dye colors, and waypoint sharing.
 - Inventory sorting, bundle improvements, and decorative map blocks.
 - Advancements and multiplayer behavior.
 
