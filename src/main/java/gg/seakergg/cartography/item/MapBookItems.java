@@ -14,16 +14,25 @@ public final class MapBookItems {
             Registries.ITEM,
             Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, "map_book")
     );
+    public static final ResourceKey<Item> MAP_PIN_KEY = ResourceKey.create(
+            Registries.ITEM,
+            Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, "map_pin")
+    );
 
     public static final Item MAP_BOOK = Registry.register(
             BuiltInRegistries.ITEM,
             MAP_BOOK_KEY,
             new MapBookItem(new Item.Properties().setId(MAP_BOOK_KEY))
     );
+    public static final Item MAP_PIN = Registry.register(
+            BuiltInRegistries.ITEM,
+            MAP_PIN_KEY,
+            new MapPinItem(new Item.Properties().setId(MAP_PIN_KEY))
+    );
 
     private MapBookItems() {}
 
     public static void initialize() {
-        CartographyMod.LOGGER.info("Registered Map Book item.");
+        CartographyMod.LOGGER.info("Registered Map Book and Map Pin items.");
     }
 }
