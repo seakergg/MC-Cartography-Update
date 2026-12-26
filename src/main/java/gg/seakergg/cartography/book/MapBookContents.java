@@ -2,6 +2,7 @@ package gg.seakergg.cartography.book;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -13,13 +14,9 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
         if (dataVersion < 1) throw new IllegalArgumentException("Invalid Map Book data version");
         Objects.requireNonNull(tier, "tier");
         maps = List.copyOf(Objects.requireNonNull(maps, "maps"));
-        if (!tier.canHold(maps.size())) {
-            throw new IllegalArgumentException("Map count exceeds " + tier + " capacity");
-        }
+        if (!tier.canHold(maps.size())) throw new IllegalArgumentException("Map count exceeds " + tier + " capacity");
         long distinctIds = maps.stream().map(MapEntry::mapId).distinct().count();
-        if (distinctIds != maps.size()) {
-            throw new IllegalArgumentException("A map may only appear once in a Map Book");
-        }
+        if (distinctIds != maps.size()) throw new IllegalArgumentException("A map may only appear once in a Map Book");
     }
 
     public static MapBookContents empty() {
@@ -74,8 +71,8 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
 
     public MapBookContents upgrade(String ingredientItemId) {
         Objects.requireNonNull(ingredientItemId, "ingredientItemId");
-        BookTier next = tier.next()
-                .orElseThrow(() -> new IllegalStateException("Map Book is already at maximum tier"));
+        BookTier next = tier.next().orElseThrow(
+                () -> new IllegalStateException("Map Book is already at maximum tier"));
         if (!next.upgradeIngredient().equals(ingredientItemId)) {
             throw new IllegalArgumentException("Expected " + next.upgradeIngredient());
         }
@@ -107,9 +104,10 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
             displayName = displayName == null ? "" : displayName;
             if (scale < 0 || scale > 4) throw new IllegalArgumentException("Map scale must be between 0 and 4");
             waypoints = List.copyOf(Objects.requireNonNull(waypoints, "waypoints"));
-            long distinctNames = waypoints.stream().map(Waypoint::name).distinct().count();
+            long distinctNames = waypoints.stream()
+                    .map(point -> point.name().toLowerCase(Locale.ROOT)).distinct().count();
             if (distinctNames != waypoints.size()) {
-                throw new IllegalArgumentException("Waypoint names must be unique within a map");
+                throw new IllegalArgumentException("Waypoint names must be unique within a map (ignoring case)");
             }
         }
 
@@ -128,7 +126,7 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
 
         public MapEntry removeWaypoint(String name) {
             List<Waypoint> updated = new ArrayList<>(waypoints);
-            if (!updated.removeIf(point -> point.name().equals(name))) {
+            if (!updated.removeIf(point -> point.name().equalsIgnoreCase(name))) {
                 throw new IllegalArgumentException("Waypoint does not exist on this map");
             }
             return new MapEntry(mapId, displayName, scale, updated);
