@@ -11,10 +11,7 @@ import java.util.List;
 
 /**
  * Deterministic, versioned codec for MapBookContents.
- *
- * This codec is a tested serialization boundary for the domain model. It is
- * not yet wired to Minecraft ItemStack components; that adapter is a separate
- * integration task.
+ * Encoded payloads are stored by the Minecraft item adapter in its data component.
  */
 public final class MapBookCodec {
     private static final int MAGIC = 0x43415254; // "CART"
@@ -49,9 +46,7 @@ public final class MapBookCodec {
             }
         }
         byte[] result = bytes.toByteArray();
-        if (result.length > MAX_PAYLOAD_BYTES) {
-            throw new IOException("Map Book data exceeds the safe payload limit");
-        }
+        if (result.length > MAX_PAYLOAD_BYTES) throw new IOException("Map Book data exceeds the safe payload limit");
         return result;
     }
 
