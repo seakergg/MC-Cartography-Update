@@ -97,6 +97,18 @@ class MapBookCodecTest {
         assertThrows(IOException.class, () -> MapBookCodec.encode(contents));
     }
 
+    @Test
+    void rejectsPayloadAboveMaximumSizeWhileEncoding() {
+        String padding = "x".repeat(32_760);
+        var points = java.util.stream.IntStream.range(0, 600)
+                .mapToObj(index -> new MapBookContents.Waypoint(
+                        index + padding, "minecraft:overworld", index, 64, 0, 0xFFFFFF))
+                .toList();
+        var contents = MapBookContents.empty().add(
+                new MapBookContents.MapEntry("map:oversized", "Oversized", 0, points));
+        assertThrows(IOException.class, () -> MapBookCodec.encode(contents));
+    }
+
     private static byte[] payloadWithInvalidUtf8MapId() throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(bytes)) {
