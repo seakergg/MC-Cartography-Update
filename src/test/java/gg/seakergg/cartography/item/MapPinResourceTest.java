@@ -32,6 +32,21 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"item.cartography.map_pin\": \"Map Pin\""));
     }
 
+    @Test
+    void allMapBookTierTexturesAre32By32Pngs() throws IOException {
+        String[] tiers = {"leather", "copper", "iron", "gold", "diamond", "netherite"};
+        for (String tier : tiers) {
+            String path = "/assets/cartography/textures/item/map_book_" + tier + ".png";
+            try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
+                assertNotNull(stream, "Missing texture: " + path);
+                var image = javax.imageio.ImageIO.read(stream);
+                assertNotNull(image, "Invalid PNG texture: " + path);
+                assertEquals(32, image.getWidth(), "Unexpected texture width: " + path);
+                assertEquals(32, image.getHeight(), "Unexpected texture height: " + path);
+            }
+        }
+    }
+
     private static String readResource(String path) throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
             assertNotNull(stream, "Missing resource: " + path);
