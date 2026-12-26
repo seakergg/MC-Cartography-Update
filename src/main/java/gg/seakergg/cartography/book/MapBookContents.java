@@ -105,10 +105,14 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
             if (scale < 0 || scale > 4) throw new IllegalArgumentException("Map scale must be between 0 and 4");
             waypoints = List.copyOf(Objects.requireNonNull(waypoints, "waypoints"));
             long distinctNames = waypoints.stream()
-                    .map(point -> point.name().toLowerCase(Locale.ROOT)).distinct().count();
+                    .map(point -> normalizeWaypointName(point.name())).distinct().count();
             if (distinctNames != waypoints.size()) {
-                throw new IllegalArgumentException("Waypoint names must be unique within a map (ignoring case)");
+                throw new IllegalArgumentException("Waypoint names must be unique ignoring case");
             }
+        }
+
+        private static String normalizeWaypointName(String name) {
+            return name.toLowerCase(Locale.ROOT);
         }
 
         public MapEntry withDisplayName(String name) {
@@ -116,7 +120,9 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
         }
 
         public MapEntry addWaypoint(Waypoint waypoint) {
-            if (waypoints.stream().anyMatch(existing -> existing.name().equalsIgnoreCase(waypoint.name()))) {
+            String normalizedName = normalizeWaypointName(waypoint.name());
+            if (waypoints.stream().anyMatch(existing ->
+                    normalizeWaypointName(existing.name()).equals(normalizedName))) {
                 throw new IllegalArgumentException("Waypoint name already exists on this map");
             }
             List<Waypoint> updated = new ArrayList<>(waypoints);
@@ -125,8 +131,10 @@ public record MapBookContents(int dataVersion, BookTier tier, List<MapEntry> map
         }
 
         public MapEntry removeWaypoint(String name) {
+            String normalizedName = normalizeWaypointName(name);
             List<Waypoint> updated = new ArrayList<>(waypoints);
-            if (!updated.removeIf(point -> point.name().equalsIgnoreCase(name))) {
+            if (!updated.removeIf(point ->
+                    normalizeWaypointName(point.name()).equals(normalizedName))) {
                 throw new IllegalArgumentException("Waypoint does not exist on this map");
             }
             return new MapEntry(mapId, displayName, scale, updated);
