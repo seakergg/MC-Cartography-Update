@@ -27,3 +27,10 @@ The immutable domain API now supports:
 - preserving the original value when an operation returns an updated copy.
 
 These methods are domain operations only. The in-game screen, map-item conversion, and Cartography Table interaction remain separate integration work.
+
+
+## Item-level operations (0.3.3)
+
+The Map Book item adapter now exposes single-call operations for reading its tier, adding/removing maps, renaming maps, adding/removing waypoints, and upgrading to the next tier. Each operation validates by creating a new immutable domain value before replacing the stack's data component. Failed validation therefore leaves the stack component unchanged.
+
+This is an item/data integration layer, not yet a player-facing screen or crafting-table interaction.
