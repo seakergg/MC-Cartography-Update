@@ -2,7 +2,10 @@ package gg.seakergg.cartography.book;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,14 +17,9 @@ class MapBookCodecTest {
                 "Home Base", "minecraft:overworld", 120, 64, -45, 0x55AAFF);
         var map = new MapBookContents.MapEntry(
                 "map:42", "Village Atlas", 3, List.of(waypoint));
-        var original = MapBookContents.empty()
-                .add(map)
-                .upgrade("minecraft:copper_ingot")
-                .upgrade("minecraft:iron_ingot");
-
-        var decoded = MapBookCodec.decode(MapBookCodec.encode(original));
-
-        assertEquals(original, decoded);
+        var original = MapBookContents.empty().add(map)
+                .upgrade("minecraft:copper_ingot").upgrade("minecraft:iron_ingot");
+        assertEquals(original, MapBookCodec.decode(MapBookCodec.encode(original)));
     }
 
     @Test
@@ -32,14 +30,73 @@ class MapBookCodecTest {
     @Test
     void rejectsTruncatedPayload() throws Exception {
         byte[] valid = MapBookCodec.encode(MapBookContents.empty());
-        byte[] truncated = java.util.Arrays.copyOf(valid, valid.length - 1);
-        assertThrows(IOException.class, () -> MapBookCodec.decode(truncated));
+        assertThrows(IOException.class,
+                () -> MapBookCodec.decode(Arrays.copyOf(valid, valid.length - 1)));
     }
 
     @Test
     void rejectsTrailingBytes() throws Exception {
         byte[] valid = MapBookCodec.encode(MapBookContents.empty());
-        byte[] extended = java.util.Arrays.copyOf(valid, valid.length + 1);
-        assertThrows(IOException.class, () -> MapBookCodec.decode(extended));
+        assertThrows(IOException.class,
+                () -> MapBookCodec.decode(Arrays.copyOf(valid, valid.length + 1)));
+    }
+
+    @Test
+    void rejectsDuplicateWaypointNamesInSerializedPayload() throws Exception {
+        byte[] malformed = payloadWithTwoWaypoints("Home", "home");
+        assertThrows(IOException.class, () -> MapBookCodec.decode(malformed));
+    }
+
+    @Test
+    void rejectsInvalidMapScaleInSerializedPayload() throws Exception {
+        byte[] malformed = payloadWithScale(5);
+        assertThrows(IOException.class, () -> MapBookCodec.decode(malformed));
+    }
+
+    private static byte[] payloadWithTwoWaypoints(String first, String second) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(bytes)) {
+            out.writeInt(0x43415254); // CART
+            out.writeInt(MapBookContents.CURRENT_DATA_VERSION);
+            out.writeByte(BookTier.LEATHER.ordinal());
+            out.writeInt(1);
+            writeString(out, "map:test");
+            writeString(out, "Test");
+            out.writeByte(0);
+            out.writeInt(2);
+            writeWaypoint(out, first);
+            writeWaypoint(out, second);
+        }
+        return bytes.toByteArray();
+    }
+
+    private static byte[] payloadWithScale(int scale) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DataOutputStream out = new DataOutputStream(bytes)) {
+            out.writeInt(0x43415254);
+            out.writeInt(MapBookContents.CURRENT_DATA_VERSION);
+            out.writeByte(BookTier.LEATHER.ordinal());
+            out.writeInt(1);
+            writeString(out, "map:test");
+            writeString(out, "Test");
+            out.writeByte(scale);
+            out.writeInt(0);
+        }
+        return bytes.toByteArray();
+    }
+
+    private static void writeWaypoint(DataOutputStream out, String name) throws IOException {
+        writeString(out, name);
+        writeString(out, "minecraft:overworld");
+        out.writeInt(0);
+        out.writeInt(64);
+        out.writeInt(0);
+        out.writeInt(0xFFFFFF);
+    }
+
+    private static void writeString(DataOutputStream out, String value) throws IOException {
+        byte[] encoded = value.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        out.writeInt(encoded.length);
+        out.write(encoded);
     }
 }
