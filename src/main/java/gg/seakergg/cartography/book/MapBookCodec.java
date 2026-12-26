@@ -5,6 +5,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +69,9 @@ public final class MapBookCodec {
             BookTier tier = tiers[tierOrdinal];
 
             int mapCount = in.readInt();
-            if (mapCount < 0 || mapCount > MAX_MAPS) throw new IOException("Invalid map count");
+            if (mapCount < 0 || mapCount > MAX_MAPS || !tier.canHold(mapCount)) {
+                throw new IOException("Invalid map count for Map Book tier");
+            }
             List<MapBookContents.MapEntry> maps = new ArrayList<>(Math.min(mapCount, 4096));
             for (int i = 0; i < mapCount; i++) {
                 String mapId = readString(in);
@@ -109,6 +114,14 @@ public final class MapBookCodec {
         }
         byte[] encoded = in.readNBytes(length);
         if (encoded.length != length) throw new IOException("Truncated Map Book string");
-        return new String(encoded, StandardCharsets.UTF_8);
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(encoded))
+                    .toString();
+        } catch (CharacterCodingException exception) {
+            throw new IOException("Map Book contains malformed UTF-8 text", exception);
+        }
     }
 }
