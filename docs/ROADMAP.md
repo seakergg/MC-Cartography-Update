@@ -33,7 +33,8 @@
 
 ## Milestone 4 — visuals and player UI
 - [x] Produce six 32×32 PNG tier texture assets.
-- [ ] Verify and refine the textures at native resolution.
+- [x] Refine the six book textures to share one silhouette with a narrow material-colored tier rim.
+- [ ] Verify the final textures in a live Minecraft client.
 - [ ] Add dynamic tier-specific item model selection.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.

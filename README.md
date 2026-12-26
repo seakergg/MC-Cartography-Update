@@ -20,7 +20,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Immutable operations to add, find, rename, and remove maps.
 - Immutable waypoint add/remove operations with duplicate-name checks.
 - Sequential tier-upgrade domain operation that preserves stored entries.
-- Six 32×32 tier texture assets.
+- Six refreshed 32×32 pixel-art Map Book tier textures, sharing one silhouette with only a narrow material-colored rim changed.
 
 ## Still in development
 - Player-facing Map Book screen and map preview.
