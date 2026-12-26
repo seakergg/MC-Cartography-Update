@@ -1,5 +1,7 @@
 package gg.seakergg.cartography;
 
+import gg.seakergg.cartography.component.MapBookComponents;
+import gg.seakergg.cartography.item.MapBookItems;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +14,7 @@ public final class CartographyMod implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("The Cartography Update is initializing.");
-        // Map Book item registration and data components are the next milestone.
+        MapBookComponents.initialize();
+        MapBookItems.initialize();
     }
 }
