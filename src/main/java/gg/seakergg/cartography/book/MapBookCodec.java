@@ -27,6 +27,9 @@ public final class MapBookCodec {
 
     public static byte[] encode(MapBookContents contents) throws IOException {
         if (contents == null) throw new IllegalArgumentException("contents is required");
+        if (contents.dataVersion() != MapBookContents.CURRENT_DATA_VERSION) {
+            throw new IOException("Cannot encode unsupported Map Book data version: " + contents.dataVersion());
+        }
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(bytes)) {
             out.writeInt(MAGIC);
@@ -34,6 +37,9 @@ public final class MapBookCodec {
             out.writeByte(contents.tier().ordinal());
             out.writeInt(contents.maps().size());
             for (MapBookContents.MapEntry map : contents.maps()) {
+                if (map.waypoints().size() > MAX_WAYPOINTS_PER_MAP) {
+                    throw new IOException("Map contains too many waypoints");
+                }
                 writeString(out, map.mapId());
                 writeString(out, map.displayName());
                 out.writeByte(map.scale());
