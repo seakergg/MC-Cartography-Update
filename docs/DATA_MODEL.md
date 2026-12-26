@@ -34,3 +34,8 @@ This is an item/data integration layer, not yet a player-facing screen or Cartog
 ## Waypoint name consistency (0.3.5)
 
 Waypoint names are unique without regard to letter case, including when a Map Book payload is decoded from saved data. Removal also matches names without regard to case. This keeps data loaded from storage subject to the same uniqueness rule as data added through the API.
+
+
+## Strict text decoding and tier bounds (0.3.8)
+
+The codec now decodes UTF-8 with malformed and unmappable input set to REPORT; corrupted byte sequences are rejected instead of being silently replaced with the Unicode replacement character. Decoding also checks the declared map count against the selected tier capacity before reading or allocating map entries. Unit tests cover malformed UTF-8 and a payload that exceeds the Leather tier capacity.
