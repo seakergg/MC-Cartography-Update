@@ -21,6 +21,7 @@
 - [x] Add round-trip and corruption-resistance codec tests.
 - [x] Add immutable map and waypoint management operations.
 - [x] Add sequential tier progression logic.
+- [x] Add regression coverage for all tier capacities, ingredients, progression order, and advancement names.
 - [ ] Add migration tests and future-version migration support.
 
 ## Milestone 3 — Cartography Table upgrades
