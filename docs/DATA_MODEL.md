@@ -39,3 +39,8 @@ Waypoint names are unique without regard to letter case, including when a Map Bo
 ## Strict text decoding and tier bounds (0.3.8)
 
 The codec now decodes UTF-8 with malformed and unmappable input set to REPORT; corrupted byte sequences are rejected instead of being silently replaced with the Unicode replacement character. Decoding also checks the declared map count against the selected tier capacity before reading or allocating map entries. Unit tests cover malformed UTF-8 and a payload that exceeds the Leather tier capacity.
+
+
+## Bounded encoding and item identity (0.3.11)
+
+Encoding now uses a bounded output stream and aborts as soon as the 16 MiB payload limit would be exceeded, rather than building an oversized intermediate byte array first. The item adapter also verifies that read/write operations target a non-empty Map Book ItemStack, preventing accidental attachment of Map Book data to unrelated items. A regression test covers oversized encoded payloads.
