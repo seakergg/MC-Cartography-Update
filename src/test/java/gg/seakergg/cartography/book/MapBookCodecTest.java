@@ -71,6 +71,32 @@ class MapBookCodecTest {
         assertThrows(IOException.class, () -> MapBookCodec.decode(bytes.toByteArray()));
     }
 
+    @Test
+    void encodingTheSameContentsIsDeterministic() throws Exception {
+        var waypoint = new MapBookContents.Waypoint(
+                "Home", "minecraft:overworld", 4, 70, -8, 0xAABBCC);
+        var contents = MapBookContents.empty().add(
+                new MapBookContents.MapEntry("map:stable", "Stable", 2, List.of(waypoint)));
+        assertArrayEquals(MapBookCodec.encode(contents), MapBookCodec.encode(contents));
+    }
+
+    @Test
+    void rejectsUnsupportedDataVersionDuringEncoding() {
+        var futureVersion = new MapBookContents(2, BookTier.LEATHER, List.of());
+        assertThrows(IOException.class, () -> MapBookCodec.encode(futureVersion));
+    }
+
+    @Test
+    void rejectsWaypointCountAboveCodecLimitDuringEncoding() {
+        var points = java.util.stream.IntStream.range(0, 100_001)
+                .mapToObj(index -> new MapBookContents.Waypoint(
+                        "Point " + index, "minecraft:overworld", index, 64, 0, 0xFFFFFF))
+                .toList();
+        var contents = MapBookContents.empty().add(
+                new MapBookContents.MapEntry("map:large", "Large", 0, points));
+        assertThrows(IOException.class, () -> MapBookCodec.encode(contents));
+    }
+
     private static byte[] payloadWithInvalidUtf8MapId() throws Exception {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (DataOutputStream out = new DataOutputStream(bytes)) {
