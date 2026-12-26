@@ -82,4 +82,35 @@ class MapBookContentsTest {
 
         assertThrows(IllegalArgumentException.class, () -> map.addWaypoint(second));
     }
+
+    @Test
+    void enforcesCapacityAtEveryTier() {
+        var book = MapBookContents.empty();
+        for (int i = 0; i < BookTier.LEATHER.capacity(); i++) {
+            book = book.add(new MapBookContents.MapEntry(
+                    "map:" + i, "Map " + i, 0, List.of()));
+        }
+        var fullBook = book;
+        assertEquals(0, fullBook.remainingCapacity());
+        assertThrows(IllegalStateException.class, () -> fullBook.add(
+                new MapBookContents.MapEntry("map:overflow", "Overflow", 0, List.of())));
+        assertEquals(9, fullBook.upgrade("minecraft:copper_ingot").remainingCapacity());
+    }
+
+    @Test
+    void rejectsRemovingUnknownMapsAndWaypoints() {
+        var book = MapBookContents.empty();
+        assertThrows(IllegalArgumentException.class, () -> book.remove("map:missing"));
+        var withMap = book.add(new MapBookContents.MapEntry("map:1", "Map", 0, List.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> withMap.removeWaypoint("map:1", "missing"));
+    }
+
+    @Test
+    void rejectsUpgradingBeyondNetherite() {
+        var netherite = new MapBookContents(MapBookContents.CURRENT_DATA_VERSION,
+                BookTier.NETHERITE, List.of());
+        assertThrows(IllegalStateException.class,
+                () -> netherite.upgrade("minecraft:netherite_ingot"));
+    }
 }
