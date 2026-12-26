@@ -1,11 +1,12 @@
 # Map Book data model
 
-The first domain model is implemented independently of Minecraft's item APIs so its rules can be tested without launching a game.
+The domain model is implemented independently of Minecraft's item APIs so its rules can be tested without launching a game.
 
 - `BookTier` defines the six ordered tiers, capacity, required next-tier ingredient, and advancement label.
 - `MapBookContents` is immutable. Adding a map or upgrading returns a new value.
 - A map entry keeps its stable map identifier, custom display name, scale, and waypoint list.
 - A waypoint stores its name, dimension identifier, coordinates, and RGB color.
+- `MapBookCodec` serializes this model using a versioned binary format with a signature, bounded payload size, bounded strings, and strict trailing-data checks.
 
 ## Atomic upgrade rule
 
@@ -13,4 +14,4 @@ The upgrade method validates the exact next-tier ingredient before returning a n
 
 ## Serialization status
 
-This is not yet Minecraft item persistence. The next implementation step is to encode this versioned model into the game's item data component/NBT format and add migration and round-trip tests. Until then, these values are not yet saved into a real in-game Map Book.
+The codec now supports deterministic round-trip serialization for the domain model and rejects malformed or unsupported data. It is **not yet connected to Minecraft ItemStack data components**; the in-game adapter, registry entries, and item persistence are still pending.
