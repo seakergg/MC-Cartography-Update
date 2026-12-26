@@ -5,33 +5,38 @@
 - [x] Define Cartography Table upgrade flow.
 - [x] Define data-preservation and atomicity requirements.
 - [x] Define minimum texture dimensions and visual constraints.
-- [ ] Confirm the exact Minecraft Java and Fabric target versions against released tooling.
+- [x] Confirm the Minecraft Java 26.3 / Fabric project target.
 
 ## Milestone 1 — project scaffold
-- [ ] Add Fabric Loom project configuration.
-- [ ] Add mod metadata and entrypoints.
-- [ ] Add item registration for all Map Book tiers.
-- [ ] Add resource/data-generation structure.
-- [ ] Add CI build workflow.
+- [x] Add Fabric Loom project configuration.
+- [x] Add mod metadata and entrypoints.
+- [x] Register the Map Book item and data component.
+- [x] Add resource structure and six 32×32 tier textures.
+- [x] Add CI build workflow.
 
 ## Milestone 2 — Map Book data model
-- [ ] Implement versioned, validated book data.
-- [ ] Implement map entry storage and duplicate detection.
-- [ ] Implement waypoint serialization.
-- [ ] Add migration tests for older saved data.
-- [ ] Add round-trip and corruption-resistance tests.
+- [x] Implement versioned, validated book data.
+- [x] Implement map entry storage and duplicate detection.
+- [x] Implement waypoint serialization.
+- [x] Add round-trip and corruption-resistance codec tests.
+- [x] Add immutable map and waypoint management operations.
+- [x] Add sequential tier progression logic.
+- [ ] Add migration tests and future-version migration support.
 
 ## Milestone 3 — Cartography Table upgrades
-- [ ] Implement sequential tier validation.
+- [x] Implement sequential tier validation in the domain model.
+- [ ] Implement the actual Cartography Table interaction.
 - [ ] Implement preview and confirmation UI.
-- [ ] Make upgrade application atomic.
-- [ ] Add tests for invalid materials, order, and data preservation.
+- [ ] Consume the upgrade ingredient only after successful validation.
+- [ ] Add in-game tests for invalid materials, order, and data preservation.
 
-## Milestone 4 — visuals and advancements
-- [ ] Produce six 32×32+ PNG textures.
-- [ ] Verify matching silhouettes at native resolution.
-- [ ] Add item models, recipes, language entries, and advancements.
-- [ ] Add book screen and map preview UI.
+## Milestone 4 — visuals and player UI
+- [x] Produce six 32×32 PNG tier texture assets.
+- [ ] Verify and refine the textures at native resolution.
+- [ ] Add dynamic tier-specific item model selection.
+- [ ] Add recipes, language entries, and advancements.
+- [ ] Add the Map Book screen, map list, and map preview.
+- [ ] Connect real filled-map ItemStacks to stored entries.
 
 ## Milestone 5 — wider update features
 - [ ] Map Pins and waypoint naming/color behavior.
@@ -41,5 +46,4 @@
 - [ ] Exploration statistics and multiplayer sharing rules.
 
 ## Release gate
-
-A release candidate requires a successful clean build, automated tests, resource validation, and an artifact inspection. Never label a source-only commit as a playable mod.
+A release candidate requires a successful clean build, automated tests, resource validation, and an artifact inspection. In-game UI and interaction features also require a live-client test. Never label a source-only commit as a playable mod.
