@@ -64,6 +64,9 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"message.cartography.map_pin.no_maps\""));
         assertTrue(language.contains("\"message.cartography.map_pin.placed\""));
         assertTrue(language.contains("\"message.cartography.map_pin.duplicate\""));
+        assertTrue(language.contains("\"message.cartography.map_book.renamed\""));
+        assertTrue(language.contains("\"message.cartography.map_book.removed\""));
+        assertTrue(language.contains("\"message.cartography.map_book.edit_failed\""));
         assertTrue(language.contains("\"gui.cartography.inventory.sort_main\""));
         assertTrue(language.contains("\"gui.cartography.inventory.sort_hotbar\""));
         assertTrue(language.contains("\"gui.cartography.map_book.import_map\""));
