@@ -46,15 +46,15 @@ public record ImportMapPayload(boolean bookInMainHand) implements CustomPacketPa
 
         try {
             MapBookItem.addFilledMap(book, map, player.level());
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.translatable("message.cartography.map_book.imported"), true);
         } catch (IllegalArgumentException exception) {
             CartographyMod.LOGGER.debug("Map Book import rejected: {}", exception.getMessage());
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.translatable("message.cartography.map_book.import_failed"), true);
         } catch (IllegalStateException exception) {
             CartographyMod.LOGGER.debug("Map Book import rejected: {}", exception.getMessage());
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.translatable("message.cartography.map_book.full"), true);
         }
     }
