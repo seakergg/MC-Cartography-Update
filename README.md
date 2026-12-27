@@ -20,6 +20,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Immutable operations to add, find, rename, and remove maps.
 - Immutable waypoint add/remove operations with duplicate-name checks.
 - Sequential tier-upgrade domain operation that preserves stored entries.
+- Cartography Table interaction: hold a Map Book in one hand and its exact next-tier material in the other, then use a vanilla Cartography Table to upgrade it. The material is consumed only after server-side validation; the saved maps and waypoints are retained.
 - Six refreshed 32×32 pixel-art Map Book tier textures, sharing one silhouette with only a narrow material-colored rim changed.
 - Six matching item models and a Minecraft 26.3 minecraft:select item definition.
 - Map Book tier data is mirrored into minecraft:custom_model_data strings, so the correct material-rim texture is selected when the book tier changes.
@@ -31,7 +32,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 
 ## Still in development
 - Full multiplayer editing synchronization for every Map Book action beyond the implemented server-validated map import.
-- Cartography Table upgrade interaction and ingredient consumption.
+- Dedicated preview/confirmation screen for Cartography Table upgrades (the current flow upgrades immediately after a valid table interaction).
 - Live-client verification of screen layout, map preview, and tier-specific item appearance.
 - Registered Map Pin item with a basic iron-ingot crafting recipe (its current icon is a temporary vanilla placeholder).
 - Map Pin waypoint placement, custom 32×32 icon, dye colors, and waypoint sharing.
