@@ -23,13 +23,16 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Six refreshed 32×32 pixel-art Map Book tier textures, sharing one silhouette with only a narrow material-colored rim changed.
 - Six matching item models and a Minecraft 26.3 minecraft:select item definition.
 - Map Book tier data is mirrored into minecraft:custom_model_data strings, so the correct material-rim texture is selected when the book tier changes.
-- Automated resource tests validate all six model references and their matching textures.
+- Initial client-only Map Book index screen, opened by right-clicking the book.
+- Paginated read-only list of saved map names, scales, and waypoint counts (12 maps per page).
+- English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
-- Player-facing Map Book screen and map preview.
+- Selecting a map and rendering its actual map preview.
+- Rename and remove controls in the Map Book screen.
 - Converting real Minecraft filled-map stacks into stored map entries.
 - Cartography Table upgrade interaction and ingredient consumption.
-- Live-client verification of the tier-specific item appearance.
+- Live-client verification of screen layout and tier-specific item appearance.
 - Registered Map Pin item with a basic iron-ingot crafting recipe (its current icon is a temporary vanilla placeholder).
 - Map Pin waypoint placement, custom 32×32 icon, dye colors, and waypoint sharing.
 - Inventory sorting, bundle improvements, and decorative map blocks.
