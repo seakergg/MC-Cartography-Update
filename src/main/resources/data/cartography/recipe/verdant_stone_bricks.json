@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "cartography:polished_verdant_stone"
+    }
+  },
+  "result": {
+    "id": "cartography:verdant_stone_bricks",
+    "count": 4
+  }
+}
