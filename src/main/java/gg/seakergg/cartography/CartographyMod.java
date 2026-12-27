@@ -1,6 +1,7 @@
 package gg.seakergg.cartography;
 
 import gg.seakergg.cartography.component.MapBookComponents;
+import gg.seakergg.cartography.entity.CartographyEntities;
 import gg.seakergg.cartography.item.MapBookItems;
 import gg.seakergg.cartography.item.MapBookTableUpgrade;
 import gg.seakergg.cartography.network.ImportMapPayload;
@@ -17,6 +18,7 @@ public final class CartographyMod implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("The Cartography Update is initializing.");
         MapBookComponents.initialize();
+        CartographyEntities.initialize();
         MapBookItems.initialize();
         MapBookTableUpgrade.register();
         ImportMapPayload.register();
