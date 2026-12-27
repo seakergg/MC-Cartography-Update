@@ -1,1 +1,7 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"cartography:block/verdant_log"}}
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "cartography:block/verdant_log_top",
+    "side": "cartography:block/verdant_log"
+  }
+}
