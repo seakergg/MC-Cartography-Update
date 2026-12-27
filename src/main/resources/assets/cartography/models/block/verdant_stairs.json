@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "cartography:block/verdant_planks",
+    "top": "cartography:block/verdant_planks",
+    "side": "cartography:block/verdant_planks"
+  }
+}
