@@ -2,6 +2,7 @@ package gg.seakergg.cartography;
 
 import gg.seakergg.cartography.component.MapBookComponents;
 import gg.seakergg.cartography.item.MapBookItems;
+import gg.seakergg.cartography.network.ImportMapPayload;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,5 +17,6 @@ public final class CartographyMod implements ModInitializer {
         LOGGER.info("The Cartography Update is initializing.");
         MapBookComponents.initialize();
         MapBookItems.initialize();
+        ImportMapPayload.register();
     }
 }
