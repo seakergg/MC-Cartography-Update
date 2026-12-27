@@ -6,6 +6,7 @@ import gg.seakergg.cartography.item.MapBookItems;
 import gg.seakergg.cartography.item.MapBookTableUpgrade;
 import gg.seakergg.cartography.network.ImportMapPayload;
 import gg.seakergg.cartography.network.SortInventoryPayload;
+import gg.seakergg.cartography.network.PlaceWaypointPayload;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,5 +25,6 @@ public final class CartographyMod implements ModInitializer {
         MapBookTableUpgrade.register();
         ImportMapPayload.register();
         SortInventoryPayload.register();
+        PlaceWaypointPayload.register();
     }
 }
