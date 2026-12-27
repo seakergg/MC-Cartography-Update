@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cartography:block/polished_verdant_stone_slab"
+    },
+    "type=top": {
+      "model": "cartography:block/polished_verdant_stone_slab_top"
+    },
+    "type=double": {
+      "model": "cartography:block/polished_verdant_stone_slab_double"
+    }
+  }
+}
