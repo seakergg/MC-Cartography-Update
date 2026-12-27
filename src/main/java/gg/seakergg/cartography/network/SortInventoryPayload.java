@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Server-authoritative inventory sorting request. The hotbar is intentionally untouched. */
+/** Server-authoritative inventory sorting request. Main inventory and hotbar are sorted independently. */
 public record SortInventoryPayload(boolean hotbarOnly) implements CustomPacketPayload {
     public static final Type<SortInventoryPayload> TYPE = new Type<>(
             Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, "sort_inventory"));
