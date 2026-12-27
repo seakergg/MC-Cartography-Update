@@ -8,7 +8,6 @@
   "gui.cartography.map_book.remove": "Remove from book",
   "gui.cartography.map_book.rename": "Rename",
   "gui.cartography.map_book.rename_hint": "Map name",
-  "gui.cartography.map_book.add_other_hand": "Add other-hand map",
   "gui.cartography.map_book.preview_unavailable": "Map preview unavailable",
   "gui.cartography.map_book.preview_empty": "Select a map",
   "message.cartography.map_book.imported": "Map added to your Map Book.",
@@ -18,5 +17,10 @@
   "message.cartography.map_book.upgrade_failed": "The Map Book could not be upgraded.",
   "message.cartography.map_pin.no_maps": "Add a filled map to your Map Book before placing a waypoint.",
   "message.cartography.map_pin.placed": "Waypoint added: %1$s",
-  "message.cartography.map_pin.duplicate": "This Map Book already has a waypoint named %1$s."
+  "message.cartography.map_pin.duplicate": "This Map Book already has a waypoint named %1$s.",
+  "gui.cartography.inventory.sort_main": "Sort main",
+  "gui.cartography.inventory.sort_hotbar": "Sort hotbar",
+  "gui.cartography.map_book.import_map": "Import map",
+  "message.cartography.inventory.sorted_main": "Main inventory sorted. Hotbar left unchanged.",
+  "message.cartography.inventory.sorted_hotbar": "Hotbar sorted independently."
 }
