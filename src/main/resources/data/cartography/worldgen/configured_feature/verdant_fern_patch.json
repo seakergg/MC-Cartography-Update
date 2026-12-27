@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 28,
+    "xz_spread": 7,
+    "y_spread": 0,
+    "feature": {
+      "feature": "minecraft:simple_block",
+      "config": {
+        "to_place": {
+          "type": "minecraft:simple_state_provider",
+          "state": { "Name": "minecraft:fern" }
+        }
+      }
+    }
+  }
+}
