@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -30,7 +30,7 @@ public final class CartographyEntities {
                     WayfinderEntity::new,
                     MobCategory.CREATURE,
                     builder -> builder.spawnPlacement(
-                            SpawnPlacementType.ON_GROUND,
+                            SpawnPlacementTypes.ON_GROUND,
                             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                             net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules
                     )
