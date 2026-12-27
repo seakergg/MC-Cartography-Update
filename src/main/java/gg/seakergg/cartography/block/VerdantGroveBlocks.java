@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -19,7 +19,7 @@ import java.util.function.Function;
 /** SeakR-palette building blocks for the Verdant Grove. */
 public final class VerdantGroveBlocks {
     public static final Block GROVE_MOSS = register("grove_moss",
-            properties -> new Block(properties.strength(0.45F).sound(SoundType.MOSS)));
+            properties -> new CarpetBlock(properties.strength(0.45F).sound(SoundType.MOSS).noOcclusion()));
     public static final Block VERDANT_LOG = register("verdant_log",
             properties -> new Block(properties.strength(2.0F).sound(SoundType.WOOD)));
     public static final Block VERDANT_LEAVES = register("verdant_leaves",
