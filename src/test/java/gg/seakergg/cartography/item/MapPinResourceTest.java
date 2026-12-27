@@ -44,7 +44,7 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"gui.cartography.map_book.remove\""));
         assertTrue(language.contains("\"gui.cartography.map_book.rename\""));
         assertTrue(language.contains("\"gui.cartography.map_book.rename_hint\""));
-        assertTrue(language.contains("\"gui.cartography.map_book.add_other_hand\""));
+        assertTrue(language.contains("\"gui.cartography.map_book.import_map\""));
         assertTrue(language.contains("\"gui.cartography.map_book.preview_unavailable\""));
         assertTrue(language.contains("\"gui.cartography.map_book.preview_empty\""));
         assertTrue(language.contains("\"message.cartography.map_book.imported\""));
