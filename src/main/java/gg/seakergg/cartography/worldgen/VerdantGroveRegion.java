@@ -32,7 +32,7 @@ public final class VerdantGroveRegion extends Region {
     public void addBiomes(Registry<Biome> registry,
             Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         new ParameterPointListBuilder()
-                .temperature(Temperature.span(Temperature.TEMPERATE, Temperature.WARM))
+                .temperature(Temperature.span(Temperature.NEUTRAL, Temperature.WARM))
                 .humidity(Humidity.WET)
                 .continentalness(Continentalness.INLAND)
                 .erosion(Erosion.EROSION_0, Erosion.EROSION_1)
