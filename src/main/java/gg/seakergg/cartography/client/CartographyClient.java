@@ -6,7 +6,7 @@ import gg.seakergg.cartography.client.entity.WayfinderRenderer;
 import gg.seakergg.cartography.entity.CartographyEntities;
 import gg.seakergg.cartography.item.MapBookItem;
 import gg.seakergg.cartography.network.ImportMapPayload;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
