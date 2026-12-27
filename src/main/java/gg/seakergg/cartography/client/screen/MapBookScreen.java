@@ -5,6 +5,7 @@ import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,7 @@ public final class MapBookScreen extends Screen {
     private final ItemStack bookStack;
     private int page;
     private String selectedMapId;
+    private EditBox renameInput;
 
     public MapBookScreen(ItemStack bookStack) {
         super(Component.translatable("item.cartography.map_book"));
@@ -59,10 +61,19 @@ public final class MapBookScreen extends Screen {
         int detailTop = top + 52 + PAGE_SIZE * 20 + 8;
         int controlsTop = this.height - 58 - 26;
         if (selected != null && controlsTop > detailTop + 28) {
+            this.renameInput = new EditBox(this.font, left + 14, controlsTop, 116, 18,
+                    Component.translatable("gui.cartography.map_book.rename_hint"));
+            this.renameInput.setMaxLength(48);
+            this.renameInput.setValue(selected.displayName());
+            this.addRenderableWidget(this.renameInput);
+            this.addRenderableWidget(Button.builder(
+                    Component.translatable("gui.cartography.map_book.rename"),
+                    button -> this.renameSelectedMap()
+            ).bounds(left + 134, controlsTop, 62, 18).build());
             this.addRenderableWidget(Button.builder(
                     Component.translatable("gui.cartography.map_book.remove"),
                     button -> this.removeSelectedMap()
-            ).bounds(left + 14, controlsTop, 132, 18).build());
+            ).bounds(left + 200, controlsTop, 86, 18).build());
         }
 
         if (this.page > 0) {
@@ -94,6 +105,14 @@ public final class MapBookScreen extends Screen {
     private void refreshControls() {
         this.clearWidgets();
         this.init();
+    }
+
+    private void renameSelectedMap() {
+        if (this.selectedMapId == null || this.renameInput == null) return;
+        String newName = this.renameInput.getValue().trim();
+        if (newName.isEmpty()) return;
+        MapBookItem.renameMap(this.bookStack, this.selectedMapId, newName);
+        this.refreshControls();
     }
 
     private void removeSelectedMap() {
