@@ -28,6 +28,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Paginated Map Book index with selectable map rows (6 per page), selected-map scale, waypoint count, up to three waypoint coordinate entries, rename input, and remove-from-book action.
 - Live filled-map preview rendered with Minecraft's map renderer when the map data is available in the current client world.
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
+- Server-authoritative inventory sorting with component-safe stack merging and separate main-inventory/hotbar controls.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
@@ -38,7 +39,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Reusable Map Pin waypoint placement: hold a Map Book in the other hand, then use the pin to add a waypoint to the most recently stored map. An anvil custom name becomes the waypoint name, and a vanilla dyeing recipe stores the pin's RGB dye color on the waypoint.
 - Choosing a specific destination map for each new waypoint from an in-screen selector.
 - Multiplayer waypoint sharing and synchronization.
-- Inventory sorting, bundle improvements, and decorative map blocks.
+- Bundle improvements and decorative map blocks.
 - Advancements and multiplayer behavior.
 
 ## Build and release status
