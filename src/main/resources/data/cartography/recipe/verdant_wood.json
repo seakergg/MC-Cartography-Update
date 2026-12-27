@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "cartography:verdant_log"
+    }
+  },
+  "result": {
+    "id": "cartography:verdant_wood",
+    "count": 3
+  }
+}
