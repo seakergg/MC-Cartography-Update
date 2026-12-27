@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "cartography:block/map_stand" }
+  }
+}
