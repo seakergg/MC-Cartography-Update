@@ -30,6 +30,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - Server-authoritative inventory sorting with component-safe stack merging and separate main-inventory/hotbar controls.
 - Seven data-driven advancements: the full six-tier Map Book progression (including the hidden Netherite tier) and Map Pin acquisition.
+- Expanded readable Bundle contents tooltip listing up to six stored stacks while retaining the vanilla visual preview and capacity bar.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
@@ -40,7 +41,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Reusable Map Pin waypoint placement: hold a Map Book in the other hand, then use the pin to add a waypoint to the most recently stored map. An anvil custom name becomes the waypoint name, and a vanilla dyeing recipe stores the pin's RGB dye color on the waypoint.
 - Choosing a specific destination map for each new waypoint from an in-screen selector.
 - Multiplayer waypoint sharing and synchronization.
-- Bundle improvements and decorative map blocks.
+- Clearer bundle extraction/selection controls and decorative map blocks.
 - Event-backed advancements for waypoint placement and inventory sorting, plus multiplayer behavior.
 
 ## Build and release status
