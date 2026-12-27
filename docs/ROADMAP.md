@@ -38,8 +38,8 @@
 - [x] Synchronize the Map Book tier's custom model data with its saved contents.
 - [x] Add automated checks for the six model-to-texture mappings.
 - [x] Add a client-only Map Book index screen opened from the held item.
-- [x] Add paginated read-only map name, scale, and waypoint-count listing.
-- [ ] Add map selection, map preview, rename, and remove controls.
+- [x] Add paginated map listing, selectable entries, and a detail pane with waypoint coordinates.
+- [x] Add selectable map rows and a detail pane with scale, waypoint count, and waypoint coordinates.\n- [ ] Add actual filled-map preview, rename, and remove controls.
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
