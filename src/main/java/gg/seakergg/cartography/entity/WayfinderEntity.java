@@ -1,0 +1,114 @@
+package gg.seakergg.cartography.entity;
+
+import gg.seakergg.cartography.item.MapBookItems;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
+/**
+ * A quiet, map-loving woodland animal. It trades a little cartographic ink
+ * for paper, but only after a short recovery period.
+ */
+public final class WayfinderEntity extends Animal {
+    private static final String TRADE_COOLDOWN_KEY = "TrailTradeCooldown";
+    private static final int TRADE_COOLDOWN_TICKS = 20 * 60 * 5;
+    private int tradeCooldown;
+
+    public WayfinderEntity(EntityType<? extends Animal> type, Level level) {
+        super(type, level);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 12.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.FOLLOW_RANGE, 20.0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new TemptGoal(this, 1.1, Ingredient.of(Items.PAPER, Items.FILLED_MAP, MapBookItems.MAP_BOOK), false));
+        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.85));
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide() && this.tradeCooldown > 0) {
+            this.tradeCooldown--;
+        }
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (!held.is(Items.PAPER)) {
+            return super.mobInteract(player, hand);
+        }
+
+        if (this.level().isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (this.tradeCooldown > 0) {
+            return InteractionResult.CONSUME;
+        }
+
+        if (!player.getAbilities().instabuild) {
+            held.shrink(1);
+        }
+        ItemStack ink = new ItemStack(Items.GLOW_INK_SAC);
+        if (!player.getInventory().add(ink)) {
+            this.spawnAtLocation((ServerLevel) this.level(), ink);
+        }
+        this.tradeCooldown = TRADE_COOLDOWN_TICKS;
+        this.level().broadcastEntityEvent(this, (byte) 18);
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return stack.is(Items.SWEET_BERRIES);
+    }
+
+    @Override
+    public WayfinderEntity getBreedOffspring(ServerLevel level, Animal partner) {
+        return CartographyEntities.WAYFINDER.create(level, MobSpawnType.BREED);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt(TRADE_COOLDOWN_KEY, this.tradeCooldown);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.tradeCooldown = Math.max(0, input.getIntOr(TRADE_COOLDOWN_KEY, 0));
+    }
+}
