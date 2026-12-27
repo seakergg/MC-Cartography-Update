@@ -133,6 +133,32 @@ class MapPinResourceTest {
     }
 
     @Test
+    void mapStandAndMapShelfHaveCompleteBlockResources() throws IOException {
+        String[] blocks = {"map_stand", "map_shelf"};
+        for (String block : blocks) {
+            String state = readResource("/assets/cartography/blockstates/" + block + ".json");
+            String model = readResource("/assets/cartography/models/block/" + block + ".json");
+            String item = readResource("/assets/cartography/items/" + block + ".json");
+            String loot = readResource("/data/cartography/loot_table/blocks/" + block + ".json");
+            String recipe = readResource("/data/cartography/recipe/" + block + ".json");
+            assertTrue(state.contains("cartography:block/" + block), "Missing block model reference: " + block);
+            assertTrue(model.contains("\"parent\""), "Missing block model parent: " + block);
+            assertTrue(item.contains("cartography:block/" + block), "Missing item model reference: " + block);
+            assertTrue(loot.contains("\"name\": \"cartography:" + block + "\""),
+                    "Block loot must drop itself: " + block);
+            assertTrue(recipe.contains("\"id\": \"cartography:" + block + "\""),
+                    "Missing survival recipe: " + block);
+        }
+    }
+
+    @Test
+    void mapDisplayBlocksHaveEnglishNames() throws IOException {
+        String language = readResource("/assets/cartography/lang/en_us.json");
+        assertTrue(language.contains("\"block.cartography.map_stand\": \"Map Stand\""));
+        assertTrue(language.contains("\"block.cartography.map_shelf\": \"Map Shelf\""));
+    }
+
+    @Test
     void customMapPinTextureIsA32By32Png() throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(
                 "/assets/cartography/textures/item/map_pin.png")) {
