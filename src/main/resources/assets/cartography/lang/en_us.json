@@ -48,5 +48,7 @@
   "gui.cartography.waypoint_selector.title": "Choose a map",
   "gui.cartography.waypoint_selector.hint": "Select which stored map should receive this waypoint.",
   "gui.cartography.waypoint_selector.confirm": "Place waypoint",
-  "message.cartography.map_pin.no_destination": "Choose a map in your Map Book first."
+  "message.cartography.map_pin.no_destination": "Choose a map in your Map Book first.",
+  "item.cartography.map_frame": "Map Frame",
+  "tooltip.cartography.map_frame": "A reusable frame for displaying filled maps."
 }
