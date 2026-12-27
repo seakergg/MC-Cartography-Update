@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
@@ -23,9 +24,9 @@ public final class VerdantGroveBlocks {
     public static final Block VERDANT_LOG = register("verdant_log",
             properties -> new Block(properties.strength(2.0F).sound(SoundType.WOOD)));
     public static final Block VERDANT_LEAVES = register("verdant_leaves",
-            properties -> new LeavesBlock(properties.strength(0.2F).sound(SoundType.GRASS).noOcclusion()));
+            properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties.strength(0.2F).sound(SoundType.GRASS).noOcclusion()));
     public static final Block GLOW_BLOSSOM = register("glow_blossom",
-            properties -> new Block(properties.noOcclusion().noCollission()
+            properties -> new Block(properties.noOcclusion().noCollision()
                     .lightLevel(state -> 9).strength(0.1F).sound(SoundType.GRASS)));
     public static final Block VERDANT_STONE = register("verdant_stone",
             properties -> new Block(properties.strength(1.8F, 6.0F)
