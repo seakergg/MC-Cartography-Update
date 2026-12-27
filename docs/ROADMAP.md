@@ -42,6 +42,7 @@
 - [x] Add paginated map listing, selectable entries, and a detail pane with waypoint coordinates.
 - [x] Add selectable map rows and a detail pane with scale, waypoint count, and waypoint coordinates.
 - [x] Add rename and remove controls for the selected map entry.
+- [x] Route rename/removal through server-validated payloads and synchronize the held book back to its owner.
 - [x] Render the selected vanilla filled map in the Map Book preview pane.
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
