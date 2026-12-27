@@ -1,7 +1,9 @@
 package gg.seakergg.cartography.client;
 
 import gg.seakergg.cartography.client.screen.MapBookScreen;
+import gg.seakergg.cartography.client.screen.WaypointMapSelectorScreen;
 import gg.seakergg.cartography.item.MapBookItem;
+import gg.seakergg.cartography.item.MapPinItem;
 import gg.seakergg.cartography.network.ImportMapPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -27,11 +29,23 @@ public final class CartographyClient implements ClientModInitializer {
         registerBundleContentsTooltip();
         UseItemCallback.EVENT.register((player, level, hand) -> {
             ItemStack held = player.getItemInHand(hand);
+            Minecraft minecraft = Minecraft.getInstance();
+
+            if (held.getItem() instanceof MapPinItem) {
+                InteractionHand bookHand = hand == InteractionHand.MAIN_HAND
+                        ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+                ItemStack book = player.getItemInHand(bookHand);
+                if (!(book.getItem() instanceof MapBookItem)) return InteractionResult.PASS;
+                minecraft.gui.setScreen(new WaypointMapSelectorScreen(
+                        bookHand == InteractionHand.MAIN_HAND, book));
+                return InteractionResult.SUCCESS;
+            }
+
             if (!(held.getItem() instanceof MapBookItem)) {
                 return InteractionResult.PASS;
             }
 
-            Minecraft.getInstance().gui.setScreen(new MapBookScreen(held, hand == InteractionHand.MAIN_HAND));
+            minecraft.gui.setScreen(new MapBookScreen(held, hand == InteractionHand.MAIN_HAND));
             return InteractionResult.SUCCESS;
         });
     }
