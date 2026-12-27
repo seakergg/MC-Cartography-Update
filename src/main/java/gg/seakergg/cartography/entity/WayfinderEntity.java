@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.player.Player;
@@ -39,21 +40,22 @@ public final class WayfinderEntity extends Animal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.23)
+                .add(Attributes.MAX_HEALTH, 16.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.FOLLOW_RANGE, 20.0);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new TemptGoal(this, 1.1,
+        this.goalSelector.addGoal(1, new PanicGoal(this, 1.35));
+        this.goalSelector.addGoal(2, new TemptGoal(this, 1.1,
                 Ingredient.of(Items.PAPER, Items.FILLED_MAP, MapBookItems.MAP_BOOK), false));
-        this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.85));
-        this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.9));
+        this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.1));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
     @Override
@@ -67,7 +69,7 @@ public final class WayfinderEntity extends Animal {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (!held.is(Items.PAPER)) {
+        if (!held.is(Items.PAPER) || this.isBaby()) {
             return super.mobInteract(player, hand);
         }
         if (this.level().isClientSide()) {
@@ -82,8 +84,8 @@ public final class WayfinderEntity extends Animal {
         }
 
         // Each trade creates a filled map centred on a different nearby region.
-        int mapX = player.blockPosition().getX() + this.random.nextInt(1025) - 512;
-        int mapZ = player.blockPosition().getZ() + this.random.nextInt(1025) - 512;
+        int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
+        int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
         ItemStack map = MapItem.create((ServerLevel) this.level(), mapX, mapZ,
                 (byte) 2, false, false);
         if (!player.getInventory().add(map)) {
