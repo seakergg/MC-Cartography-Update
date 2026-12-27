@@ -22,7 +22,7 @@ public final class MapShelfBlock extends Block {
     public MapShelfBlock(Properties properties) { super(properties); }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
                                   CollisionContext context) {
         return SHAPE;
     }
