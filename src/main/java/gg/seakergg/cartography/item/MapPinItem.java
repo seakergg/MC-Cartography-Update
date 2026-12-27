@@ -47,7 +47,7 @@ public final class MapPinItem extends Item {
                 : "Waypoint " + position.getX() + ", " + position.getZ();
         int color = DyedItemColor.getOrDefault(pin, DEFAULT_COLOR);
         MapBookContents.Waypoint waypoint = new MapBookContents.Waypoint(
-                name, level.dimension().location().toString(),
+                name, level.dimension().identifier().toString(),
                 position.getX(), position.getY(), position.getZ(), color);
 
         try {
