@@ -52,10 +52,17 @@ class BookTierTest {
     }
 
     @Test
+    void tierModelKeysAreStableAndMatchTheirTextureNames() {
+        assertArrayEquals(
+                new String[] {"leather", "copper", "iron", "gold", "diamond", "netherite"},
+                java.util.Arrays.stream(BookTier.values()).map(BookTier::modelKey).toArray(String[]::new));
+    }
+
+    @Test
     void preservesTheRequestedAdvancementNames() {
         assertEquals("Cartographer", BookTier.LEATHER.advancementName());
         assertEquals("Growing Collection", BookTier.COPPER.advancementName());
-        assertEquals("Master Cartographer", BookTier.IRON.advancementName());
+        assertEquals("Master Cartographer", BookTier.advancementName());
         assertEquals("Aren't it a bit addicted to exploring?", BookTier.GOLD.advancementName());
         assertEquals("I didn't think anyone will get this advancement", BookTier.DIAMOND.advancementName());
         assertEquals("Wat da hail u say?", BookTier.NETHERITE.advancementName());
