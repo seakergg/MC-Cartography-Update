@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"cartography:block/verdant_log"}}}
+{
+  "variants": {
+    "axis=y": { "model": "cartography:block/verdant_log" },
+    "axis=z": { "model": "cartography:block/verdant_log", "y": 90 },
+    "axis=x": { "model": "cartography:block/verdant_log", "x": 90 }
+  }
+}
