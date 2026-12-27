@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "cartography:map_book"
+    },
+    "title": {
+      "translate": "advancement.cartography.cartographer.title"
+    },
+    "description": {
+      "translate": "advancement.cartography.cartographer.description"
+    },
+    "background": "minecraft:adventure",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_leather_atlas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cartography:map_book",
+            "components": {
+              "minecraft:custom_model_data": {
+                "strings": [
+                  "leather"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
