@@ -34,8 +34,10 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Full multiplayer editing synchronization for every Map Book action beyond the implemented server-validated map import.
 - Dedicated preview/confirmation screen for Cartography Table upgrades (the current flow upgrades immediately after a valid table interaction).
 - Live-client verification of screen layout, map preview, and tier-specific item appearance.
-- Registered Map Pin item with a basic iron-ingot crafting recipe (its current icon is a temporary vanilla placeholder).
-- Map Pin waypoint placement, custom 32×32 icon, dye colors, and waypoint sharing.
+- Registered Map Pin item with a custom 32×32 pixel-art icon and an iron-ingot crafting recipe.
+- Reusable Map Pin waypoint placement: hold a Map Book in the other hand, then use the pin to add a waypoint to the most recently stored map. An anvil custom name becomes the waypoint name, and a vanilla dyeing recipe stores the pin's RGB dye color on the waypoint.
+- Choosing a specific destination map for each new waypoint from an in-screen selector.
+- Multiplayer waypoint sharing and synchronization.
 - Inventory sorting, bundle improvements, and decorative map blocks.
 - Advancements and multiplayer behavior.
 
