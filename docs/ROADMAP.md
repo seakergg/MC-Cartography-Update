@@ -41,13 +41,13 @@
 - [x] Add paginated map listing, selectable entries, and a detail pane with waypoint coordinates.
 - [x] Add selectable map rows and a detail pane with scale, waypoint count, and waypoint coordinates.
 - [x] Add rename and remove controls for the selected map entry.
-- [ ] Add actual filled-map preview.
+- [x] Render the selected vanilla filled map in the Map Book preview pane.
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
 - [x] Add a vanilla filled-map metadata adapter using its world MapId and scale.
-- [x] Add an in-screen action to import the offhand filled map without consuming it.
-- [ ] Render actual filled-map previews and verify the import flow in a live client.
+- [x] Add an in-screen action to import the map from the other hand without consuming it.\n- [x] Validate the held Map Book and other-hand map on the server before storing.
+- [x] Render actual filled-map previews using Minecraft's map render state.\n- [x] Route map imports through a server-validated Fabric payload.\n- [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
 
 ## Milestone 5 — wider update features
 - [x] Register the initial Map Pin item and iron-ingot recipe.
