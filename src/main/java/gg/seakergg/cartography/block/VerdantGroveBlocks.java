@@ -1,0 +1,48 @@
+package gg.seakergg.cartography.block;
+
+import gg.seakergg.cartography.CartographyMod;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+import java.util.function.Function;
+
+/** SeakR-palette building blocks for the Verdant Grove. */
+public final class VerdantGroveBlocks {
+    public static final Block GROVE_MOSS = register("grove_moss",
+            properties -> new Block(properties.strength(0.45F).sound(SoundType.MOSS)));
+    public static final Block VERDANT_LOG = register("verdant_log",
+            properties -> new Block(properties.strength(2.0F).sound(SoundType.WOOD)));
+    public static final Block VERDANT_LEAVES = register("verdant_leaves",
+            properties -> new LeavesBlock(properties.strength(0.2F).sound(SoundType.GRASS).noOcclusion()));
+    public static final Block GLOW_BLOSSOM = register("glow_blossom",
+            properties -> new Block(properties.noOcclusion().noCollission()
+                    .lightLevel(state -> 9).strength(0.1F).sound(SoundType.GRASS)));
+
+    private VerdantGroveBlocks() {}
+
+    private static Block register(String path, Function<BlockBehaviour.Properties, Block> factory) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK,
+                Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, path));
+        Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey,
+                factory.apply(BlockBehaviour.Properties.of().setId(blockKey)));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, path));
+        Registry.register(BuiltInRegistries.ITEM, itemKey,
+                new BlockItem(block, new Item.Properties().setId(itemKey)));
+        return block;
+    }
+
+    public static void initialize() {
+        CartographyMod.LOGGER.info("Registered SeakR Verdant Grove blocks.");
+    }
+}
