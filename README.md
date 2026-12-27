@@ -37,6 +37,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - The Wayfinder model now includes an animated leaf-tipped tail, gentle idle movement, and a subtle body bob while walking.
 - Glow Blossom ground patches now cover a wider area and generate more frequently, adding brighter cyan-green accents through the grove floor.
 - The Wayfinder now has a dedicated 64×64 SeakR woodland texture with separated model UV regions, a dark facial mask, luminous eyes, leaf crest, and tail markings.
+- All custom block and Wayfinder textures explicitly disable blur and texture clamping through `.png.mcmeta` metadata; pixel-art assets must be authored at native resolution and enlarged only with nearest-neighbor sampling (never bilinear/bicubic scaling or blur filters).
 - One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
 - Added the uncommon SeakR Verdant Grove biome through TerraBlender's 26.3 biome-region API.
 - Added five custom blocks: Verdant Moss (carpet-like ground cover), Verdant Log, Verdant Leaves, light-emitting Glow Blossom, and Verdant Stone.
