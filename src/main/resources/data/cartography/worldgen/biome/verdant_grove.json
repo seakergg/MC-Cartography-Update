@@ -13,12 +13,17 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     }
   },
   "spawners": {
     "creature": [
-      { "type": "cartography:wayfinder", "weight": 18, "minCount": 1, "maxCount": 2 }
+      {
+        "type": "cartography:wayfinder",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 2
+      }
     ],
     "monster": [],
     "ambient": [],
@@ -28,7 +33,10 @@
     "water_ambient": []
   },
   "spawn_costs": {},
-  "carvers": ["minecraft:cave", "minecraft:cave_extra_underground"],
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground"
+  ],
   "features": [
     [],
     [],
@@ -37,10 +45,14 @@
     [],
     [],
     [],
-    ["minecraft:trees_birch_and_oak"],
-    ["minecraft:patch_grass_forest", "cartography:verdant_moss_patch", "cartography:verdant_blossom_patch"],
     [],
     [],
+    [
+      "minecraft:patch_grass_forest",
+      "cartography:verdant_tree",
+      "cartography:verdant_moss_patch",
+      "cartography:verdant_blossom_patch"
+    ],
     []
   ]
 }
