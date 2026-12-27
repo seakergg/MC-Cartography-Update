@@ -14,7 +14,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 
 ## Implemented foundation
 - Fabric mod scaffold targeting Minecraft Java 26.3.
-- Registered Map Book item with a persistent custom data component.
+- Registered Map Book item with a persistent custom data component and a survival crafting recipe (eight paper around one leather).
 - Versioned Map Book codec with validation and payload limits.
 - Six Map Book tier definitions and capacity rules.
 - Immutable operations to add, find, rename, and remove maps.
@@ -29,6 +29,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Live filled-map preview rendered with Minecraft's map renderer when the map data is available in the current client world.
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - Server-authoritative inventory sorting with component-safe stack merging and separate main-inventory/hotbar controls.
+- Seven data-driven advancements: the full six-tier Map Book progression (including the hidden Netherite tier) and Map Pin acquisition.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
@@ -40,9 +41,9 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Choosing a specific destination map for each new waypoint from an in-screen selector.
 - Multiplayer waypoint sharing and synchronization.
 - Bundle improvements and decorative map blocks.
-- Advancements and multiplayer behavior.
+- Event-backed advancements for waypoint placement and inventory sorting, plus multiplayer behavior.
 
 ## Build and release status
 GitHub Actions runs gradle clean build on pushes and pull requests. A successful CI build confirms compilation and automated tests; it does not by itself confirm that every feature works in a live Minecraft client.
 
-The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. Inventory sorting, bundle improvements, decorative map blocks, complete waypoint gameplay, advancements, and Cartography Table upgrades remain outside the current playable scope. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
+The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. Bundle improvements, decorative map blocks, complete waypoint gameplay, multiplayer behavior, and live-client verification remain outside the current playable scope. The tier advancement chain and base Map Book recipe are now included. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
