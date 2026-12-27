@@ -7,5 +7,6 @@
   "gui.cartography.map_book.select_hint": "Select a map to inspect its waypoints.",
   "gui.cartography.map_book.remove": "Remove from book",
   "gui.cartography.map_book.rename": "Rename",
-  "gui.cartography.map_book.rename_hint": "Map name"
+  "gui.cartography.map_book.rename_hint": "Map name",
+  "gui.cartography.map_book.add_offhand": "Add offhand map"
 }
