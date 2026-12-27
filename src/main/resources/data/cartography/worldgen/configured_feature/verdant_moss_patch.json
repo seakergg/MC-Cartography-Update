@@ -2,8 +2,8 @@
   "type": "minecraft:random_patch",
   "config": {
     "tries": 36,
-    "xz_spread": 7,
-    "y_spread": 1,
+    "xz_spread": 6,
+    "y_spread": 0,
     "feature": {
       "feature": "minecraft:simple_block",
       "config": {
