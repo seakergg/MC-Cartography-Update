@@ -66,7 +66,8 @@
 - [ ] Add an in-screen map selector so players can choose which stored map receives a waypoint (current behavior targets the most recently stored map).
 - [x] Server-authoritative inventory sorting with identical-component stack merging.
 - [x] Independent main-inventory and hotbar sorting actions; each action leaves the other section unchanged.
-- [ ] Bundle usability improvements.
+- [x] Add an expanded readable Bundle contents list to the client tooltip while preserving the vanilla icon preview and capacity bar.
+- [ ] Add clearer bundle item extraction/selection controls without changing vanilla capacity.
 - [ ] Map Stand, Map Frame, and Map Shelf.
 - [ ] Exploration statistics and multiplayer sharing rules.
 
