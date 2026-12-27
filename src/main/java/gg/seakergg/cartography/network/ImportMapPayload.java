@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -45,8 +46,16 @@ public record ImportMapPayload(boolean bookInMainHand) implements CustomPacketPa
 
         try {
             MapBookItem.addFilledMap(book, map, player.level());
-        } catch (IllegalArgumentException | IllegalStateException exception) {
+            player.displayClientMessage(
+                    Component.translatable("message.cartography.map_book.imported"), true);
+        } catch (IllegalArgumentException exception) {
             CartographyMod.LOGGER.debug("Map Book import rejected: {}", exception.getMessage());
+            player.displayClientMessage(
+                    Component.translatable("message.cartography.map_book.import_failed"), true);
+        } catch (IllegalStateException exception) {
+            CartographyMod.LOGGER.debug("Map Book import rejected: {}", exception.getMessage());
+            player.displayClientMessage(
+                    Component.translatable("message.cartography.map_book.full"), true);
         }
     }
 }
