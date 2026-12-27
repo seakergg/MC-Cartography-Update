@@ -50,5 +50,8 @@
   "gui.cartography.waypoint_selector.confirm": "Place waypoint",
   "message.cartography.map_pin.no_destination": "Choose a map in your Map Book first.",
   "item.cartography.map_frame": "Map Frame",
-  "tooltip.cartography.map_frame": "A reusable frame for displaying filled maps."
+  "tooltip.cartography.map_frame": "A reusable frame for displaying filled maps.",
+  "message.cartography.map_book.renamed": "Map renamed to %1$s.",
+  "message.cartography.map_book.removed": "Map removed from your Map Book.",
+  "message.cartography.map_book.edit_failed": "The Map Book could not be updated."
 }
