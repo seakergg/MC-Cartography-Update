@@ -41,6 +41,8 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"message.cartography.map_book.imported\""));
         assertTrue(language.contains("\"message.cartography.map_book.import_failed\""));
         assertTrue(language.contains("\"message.cartography.map_book.full\""));
+        assertTrue(language.contains("\"message.cartography.map_book.upgraded\""));
+        assertTrue(language.contains("\"message.cartography.map_book.upgrade_failed\""));
     }
 
     @Test
