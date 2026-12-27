@@ -145,7 +145,7 @@ class MapPinResourceTest {
             String loot = readResource("/data/cartography/loot_table/blocks/" + block + ".json");
             String recipe = readResource("/data/cartography/recipe/" + block + ".json");
             assertTrue(state.contains("cartography:block/" + block), "Missing block model reference: " + block);
-            assertTrue(model.contains("\"parent\""), "Missing block model parent: " + block);
+            assertTrue(model.contains("\"elements\""), "Missing custom block geometry: " + block);
             assertTrue(item.contains("cartography:block/" + block), "Missing item model reference: " + block);
             assertTrue(loot.contains("\"name\": \"cartography:" + block + "\""),
                     "Block loot must drop itself: " + block);
