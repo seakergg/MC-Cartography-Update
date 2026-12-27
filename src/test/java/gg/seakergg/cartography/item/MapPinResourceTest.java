@@ -32,6 +32,7 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"item.cartography.map_pin\": \"Map Pin\""));
         assertTrue(language.contains("\"gui.cartography.map_book.map_details\""));
         assertTrue(language.contains("\"gui.cartography.map_book.select_hint\""));
+        assertTrue(language.contains("\"gui.cartography.map_book.remove\""));
     }
 
     @Test
