@@ -51,6 +51,8 @@ public final class MapBookTableUpgrade {
         try {
             MapBookItem.upgrade(book, materialId);
             if (!player.getAbilities().instabuild) material.shrink(1);
+            player.getInventory().setChanged();
+            player.containerMenu.broadcastChanges();
             player.sendSystemMessage(Component.translatable(
                     "message.cartography.map_book.upgraded", next.modelKey()));
             return InteractionResult.SUCCESS;
