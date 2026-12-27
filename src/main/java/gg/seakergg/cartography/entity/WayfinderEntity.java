@@ -61,7 +61,7 @@ public final class WayfinderEntity extends Animal {
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (!held.is(Items.PAPER)) {
             return super.mobInteract(player, hand);
@@ -83,7 +83,7 @@ public final class WayfinderEntity extends Animal {
         ItemStack map = MapItem.create((ServerLevel) this.level(), mapX, mapZ,
                 (byte) 2, false, false);
         if (!player.getInventory().add(map)) {
-            player.drop(map, false);
+            player.spawnAtLocation((ServerLevel) this.level(), map);
         }
 
         this.tradeCooldown = TRADE_COOLDOWN_TICKS;
@@ -98,7 +98,7 @@ public final class WayfinderEntity extends Animal {
 
     @Override
     public WayfinderEntity getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        return CartographyEntities.WAYFINDER.create(level, EntitySpawnReason.BREED);
+        return CartographyEntities.WAYFINDER.create(level, EntitySpawnReason.BREEDING);
     }
 
     @Override
