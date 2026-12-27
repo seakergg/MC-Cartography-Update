@@ -38,5 +38,11 @@
   "advancement.cartography.mark_my_words.title": "Mark My Words",
   "advancement.cartography.mark_my_words.description": "Obtain a Map Pin and mark a place worth remembering.",
   "tooltip.cartography.bundle.contents": "Contents (%1$s stacks):",
-  "tooltip.cartography.bundle.more": "…and %1$s more"
+  "tooltip.cartography.bundle.more": "…and %1$s more",
+  "block.cartography.map_stand": "Map Stand",
+  "block.cartography.map_shelf": "Map Shelf",
+  "item.cartography.map_stand": "Map Stand",
+  "item.cartography.map_shelf": "Map Shelf",
+  "tooltip.cartography.map_stand": "A wooden stand for your map room.",
+  "tooltip.cartography.map_shelf": "A shelf for storing cartographic supplies."
 }
