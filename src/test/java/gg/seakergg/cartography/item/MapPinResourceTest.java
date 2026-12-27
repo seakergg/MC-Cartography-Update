@@ -63,6 +63,49 @@ class MapPinResourceTest {
     }
 
     @Test
+    void cartographyAdvancementsCoverEveryMapBookTierAndMapPin() throws IOException {
+        String[] ids = {
+                "cartographer", "growing_collection", "master_cartographer",
+                "addicted_to_exploring", "diamond_atlas", "wat_da_hail_u_say", "mark_my_words"
+        };
+        String[] tiers = {"leather", "copper", "iron", "gold", "diamond", "netherite"};
+        for (int i = 0; i < ids.length; i++) {
+            String advancement = readResource("/data/cartography/advancement/" + ids[i] + ".json");
+            assertTrue(advancement.contains("\"trigger\": \"minecraft:inventory_changed\""),
+                    "Advancement must use a real inventory trigger: " + ids[i]);
+            assertTrue(advancement.contains("\"criteria\""), "Missing criteria: " + ids[i]);
+            if (i < tiers.length) {
+                assertTrue(advancement.contains("\"strings\": [\"" + tiers[i] + "\"]"),
+                        "Missing tier component predicate: " + ids[i]);
+            } else {
+                assertTrue(advancement.contains("\"cartography:map_pin\""),
+                        "Map Pin advancement must check the Map Pin item");
+            }
+        }
+        String hidden = readResource("/data/cartography/advancement/wat_da_hail_u_say.json");
+        assertTrue(hidden.contains("\"hidden\": true"));
+        String root = readResource("/data/cartography/advancement/cartographer.json");
+        assertTrue(root.contains("\"background\": \"minecraft:adventure\""));
+    }
+
+    @Test
+    void englishLanguageFileContainsAllCartographyAdvancementNames() throws IOException {
+        String language = readResource("/assets/cartography/lang/en_us.json");
+        String[] keys = {
+                "advancement.cartography.cartographer.title",
+                "advancement.cartography.growing_collection.title",
+                "advancement.cartography.master_cartographer.title",
+                "advancement.cartography.addicted_to_exploring.title",
+                "advancement.cartography.diamond_atlas.title",
+                "advancement.cartography.wat_da_hail_u_say.title",
+                "advancement.cartography.mark_my_words.title"
+        };
+        for (String key : keys) {
+            assertTrue(language.contains("\"" + key + "\""), "Missing advancement translation: " + key);
+        }
+    }
+
+    @Test
     void allMapBookTierTexturesAre32By32Pngs() throws IOException {
         String[] tiers = {"leather", "copper", "iron", "gold", "diamond", "netherite"};
         for (String tier : tiers) {
