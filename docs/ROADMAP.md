@@ -53,7 +53,7 @@
 - [x] Route map imports through a server-validated Fabric payload.
 - [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
 
-## Milestone 5 — wider update features
+## Milestone 5 — wider update features\n- [x] Add the Wayfinder passive woodland mob, custom model/texture, natural spawn rules, trade interaction, breeding, and loot table.
 - [x] Register the initial Map Pin item and iron-ingot recipe.
 - [ ] Implement Map Pin waypoint placement, naming, and dye-color behavior.
 - [ ] Inventory sorting.
