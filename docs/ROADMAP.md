@@ -39,7 +39,8 @@
 - [x] Add automated checks for the six model-to-texture mappings.
 - [x] Add a client-only Map Book index screen opened from the held item.
 - [x] Add paginated map listing, selectable entries, and a detail pane with waypoint coordinates.
-- [x] Add selectable map rows and a detail pane with scale, waypoint count, and waypoint coordinates.\n- [x] Add rename and remove controls for the selected map entry.
+- [x] Add selectable map rows and a detail pane with scale, waypoint count, and waypoint coordinates.
+- [x] Add rename and remove controls for the selected map entry.
 - [ ] Add actual filled-map preview.
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
