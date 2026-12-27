@@ -19,11 +19,11 @@ import java.util.Comparator;
 import java.util.List;
 
 /** Server-authoritative inventory sorting request. The hotbar is intentionally untouched. */
-public record SortInventoryPayload(boolean includeHotbar) implements CustomPacketPayload {
+public record SortInventoryPayload(boolean hotbarOnly) implements CustomPacketPayload {
     public static final Type<SortInventoryPayload> TYPE = new Type<>(
             Identifier.fromNamespaceAndPath(CartographyMod.MOD_ID, "sort_inventory"));
     public static final StreamCodec<RegistryFriendlyByteBuf, SortInventoryPayload> CODEC =
-            StreamCodec.composite(ByteBufCodecs.BOOL, SortInventoryPayload::includeHotbar,
+            StreamCodec.composite(ByteBufCodecs.BOOL, SortInventoryPayload::hotbarOnly,
                     SortInventoryPayload::new);
 
     @Override
@@ -34,13 +34,13 @@ public record SortInventoryPayload(boolean includeHotbar) implements CustomPacke
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) ->
-                sort(context.player(), payload.includeHotbar()));
+                sort(context.player(), payload.hotbarOnly()));
     }
 
-    private static void sort(ServerPlayer player, boolean includeHotbar) {
+    private static void sort(ServerPlayer player, boolean hotbarOnly) {
         Inventory inventory = player.getInventory();
-        int start = includeHotbar ? 0 : 9;
-        int end = 36;
+        int start = hotbarOnly ? 0 : 9;
+        int end = hotbarOnly ? 9 : 36;
         List<ItemStack> stacks = new ArrayList<>();
 
         for (int slot = start; slot < end; slot++) {
@@ -71,7 +71,7 @@ public record SortInventoryPayload(boolean includeHotbar) implements CustomPacke
         }
         inventory.setChanged();
         player.sendSystemMessage(Component.translatable(
-                includeHotbar ? "message.cartography.inventory.sorted_all"
+                hotbarOnly ? "message.cartography.inventory.sorted_hotbar"
                         : "message.cartography.inventory.sorted_main"));
     }
 }
