@@ -22,5 +22,17 @@
   "block.cartography.verdant_leaves": "Verdant Leaves",
   "block.cartography.glow_blossom": "Glow Blossom",
   "biome.cartography.verdant_grove": "SeakR Verdant Grove",
-  "block.cartography.verdant_stone": "Verdant Stone"
+  "block.cartography.verdant_stone": "Verdant Stone",
+  "block.cartography.verdant_wood": "Verdant Wood",
+  "block.cartography.stripped_verdant_log": "Stripped Verdant Log",
+  "block.cartography.stripped_verdant_wood": "Stripped Verdant Wood",
+  "block.cartography.verdant_planks": "Verdant Planks",
+  "block.cartography.polished_verdant_stone": "Polished Verdant Stone",
+  "block.cartography.chiseled_verdant_stone": "Chiseled Verdant Stone",
+  "block.cartography.verdant_stone_bricks": "Verdant Stone Bricks",
+  "block.cartography.cracked_verdant_stone_bricks": "Cracked Verdant Stone Bricks",
+  "block.cartography.mossy_verdant_stone_bricks": "Mossy Verdant Stone Bricks",
+  "block.cartography.verdant_stone_stairs": "Verdant Stone Stairs",
+  "block.cartography.verdant_stone_slab": "Verdant Stone Slab",
+  "block.cartography.verdant_stone_wall": "Verdant Stone Wall"
 }
