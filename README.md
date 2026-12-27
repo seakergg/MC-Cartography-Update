@@ -41,7 +41,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - All custom block and Wayfinder textures explicitly disable blur and texture clamping through `.png.mcmeta` metadata; pixel-art assets must be authored at native resolution and enlarged only with nearest-neighbor sampling (never bilinear/bicubic scaling or blur filters).
 - One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
 - Added the uncommon SeakR Verdant Grove biome through TerraBlender's 26.3 biome-region API.
-- Added a Verdant wood family (log, wood, stripped log, stripped wood, planks) and a Verdant stone masonry family (polished, chiseled, brick, cracked brick, mossy brick, stairs, slab, and wall), alongside the original grove blocks.
+- Added a Verdant wood family (log, wood, stripped log, stripped wood, planks, stairs, and slabs) and a Verdant stone masonry family (polished, chiseled, brick, cracked brick, mossy brick, multiple stair/slab variants, and a wall), alongside the original grove blocks.
 - Replaced all grove block textures with detailed 32×32 pixel art in the SeakR palette.
 - Verdant Log now uses an axis-aware pillar blockstate, with separate bark and 32×32 end-grain textures so logs orient correctly when placed horizontally or vertically.
 - Added a randomized vertical material-rule gradient that blends vanilla Stone into Verdant Stone between Y=42 and Y=18, while preserving the bedrock floor.
