@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "cartography:item/map_book"
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      { "when": "leather", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_leather" } },
+      { "when": "copper", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_copper" } },
+      { "when": "iron", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_iron" } },
+      { "when": "gold", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_gold" } },
+      { "when": "diamond", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_diamond" } },
+      { "when": "netherite", "model": { "type": "minecraft:model", "model": "cartography:item/map_book_netherite" } }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cartography:item/map_book_leather"
+    }
   }
 }
