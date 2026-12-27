@@ -125,8 +125,6 @@ public final class MapBookScreen extends Screen {
     @Override
     public void extractRenderState(
             GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-
         MapBookContents contents = MapBookItem.getContents(this.bookStack);
         BookTier tier = contents.tier();
         int left = (this.width - PANEL_WIDTH) / 2;
@@ -179,6 +177,9 @@ public final class MapBookScreen extends Screen {
 
         graphics.centeredText(this.font, Component.literal((this.page + 1) + " / " + pageCount),
                 this.width / 2, this.height - 48, 0xFFB8C0C8);
+
+        // Draw widgets last so the panel background never covers interactive controls.
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     private MapBookContents.MapEntry selectedMap(MapBookContents contents) {
