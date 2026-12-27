@@ -3,12 +3,14 @@ package gg.seakergg.cartography.client.screen;
 import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
 
 import java.util.List;
 
@@ -42,6 +44,15 @@ public final class MapBookScreen extends Screen {
                 Component.translatable("gui.done"),
                 button -> this.onClose()
         ).bounds(this.width / 2 - 100, this.height - 32, 200, 20).build());
+
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != null && minecraft.level != null
+                && minecraft.player.getOffhandItem().getItem() instanceof MapItem) {
+            this.addRenderableWidget(Button.builder(
+                    Component.translatable("gui.cartography.map_book.add_offhand"),
+                    button -> this.addOffhandMap()
+            ).bounds(left + PANEL_WIDTH - 98, top + 34, 90, 18).build());
+        }
 
         int start = this.page * PAGE_SIZE;
         int end = Math.min(maps.size(), start + PAGE_SIZE);
@@ -88,6 +99,15 @@ public final class MapBookScreen extends Screen {
                     button -> this.changePage(1)
             ).bounds(left + PANEL_WIDTH - 44, this.height - 32, 36, 20).build());
         }
+    }
+
+    private void addOffhandMap() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.level == null) return;
+        ItemStack offhandMap = minecraft.player.getOffhandItem();
+        if (!(offhandMap.getItem() instanceof MapItem)) return;
+        MapBookItem.addFilledMap(this.bookStack, offhandMap, minecraft.level);
+        this.refreshControls();
     }
 
     private void selectMap(String mapId) {
