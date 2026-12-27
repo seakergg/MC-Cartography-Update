@@ -175,6 +175,19 @@ class MapPinResourceTest {
     }
 
     @Test
+    void mapFrameUsesVanillaItemFramePlacementAndHasACraftingRecipe() throws IOException {
+        String itemClass = readResource("/assets/cartography/items/map_frame.json");
+        String model = readResource("/assets/cartography/models/item/map_frame.json");
+        String recipe = readResource("/data/cartography/recipe/map_frame.json");
+        String language = readResource("/assets/cartography/lang/en_us.json");
+        assertTrue(itemClass.contains("cartography:item/map_frame"));
+        assertTrue(model.contains("minecraft:item/item_frame"));
+        assertTrue(recipe.contains("\"minecraft:item_frame\""));
+        assertTrue(recipe.contains("\"cartography:map_frame\""));
+        assertTrue(language.contains("\"item.cartography.map_frame\": \"Map Frame\""));
+    }
+
+    @Test
     void customMapPinTextureIsA32By32Png() throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(
                 "/assets/cartography/textures/item/map_pin.png")) {
