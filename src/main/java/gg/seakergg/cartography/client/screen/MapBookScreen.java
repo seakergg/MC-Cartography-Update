@@ -4,6 +4,7 @@ import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
 import gg.seakergg.cartography.network.ImportMapPayload;
+import gg.seakergg.cartography.network.SortInventoryPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -53,6 +54,12 @@ public final class MapBookScreen extends Screen {
         ).bounds(this.width / 2 - 100, this.height - 32, 200, 20).build());
 
         Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != null && ClientPlayNetworking.canSend(SortInventoryPayload.TYPE)) {
+            this.addRenderableWidget(Button.builder(
+                    Component.translatable("gui.cartography.inventory.sort"),
+                    button -> this.sortInventory()
+            ).bounds(left + 12, top + 34, 136, 18).build());
+        }
         ItemStack otherHand = minecraft.player == null ? ItemStack.EMPTY
                 : (this.bookInMainHand ? minecraft.player.getOffhandItem() : minecraft.player.getMainHandItem());
         if (minecraft.player != null && minecraft.level != null
@@ -60,7 +67,7 @@ public final class MapBookScreen extends Screen {
             this.addRenderableWidget(Button.builder(
                     Component.translatable("gui.cartography.map_book.add_other_hand"),
                     button -> this.addOffhandMap()
-            ).bounds(left + PANEL_WIDTH - 98, top + 34, 90, 18).build());
+            ).bounds(left + 156, top + 34, 136, 18).build());
         }
 
         int start = this.page * PAGE_SIZE;
@@ -108,6 +115,11 @@ public final class MapBookScreen extends Screen {
                     button -> this.changePage(1)
             ).bounds(left + PANEL_WIDTH - 44, this.height - 32, 36, 20).build());
         }
+    }
+
+    private void sortInventory() {
+        if (!ClientPlayNetworking.canSend(SortInventoryPayload.TYPE)) return;
+        ClientPlayNetworking.send(new SortInventoryPayload(false));
     }
 
     private void addOffhandMap() {
