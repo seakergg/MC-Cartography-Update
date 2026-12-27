@@ -1,0 +1,30 @@
+{
+  "parent": "cartography:cartographer",
+  "display": {
+    "icon": {
+      "id": "cartography:map_pin"
+    },
+    "title": {
+      "translate": "advancement.cartography.mark_my_words.title"
+    },
+    "description": {
+      "translate": "advancement.cartography.mark_my_words.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_map_pin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cartography:map_pin"
+          }
+        ]
+      }
+    }
+  }
+}
