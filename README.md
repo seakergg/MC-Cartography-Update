@@ -30,7 +30,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - Server-authoritative inventory sorting with component-safe stack merging and separate main-inventory/hotbar controls.
 - Seven data-driven advancements: the full six-tier Map Book progression (including the hidden Netherite tier) and Map Pin acquisition.
-- Craftable Map Stand and Map Shelf decorative blocks with block models, item models, loot tables, and self-drop behavior.
+- Craftable Map Stand and Map Shelf with custom 3D geometry, matching outline/collision shapes, block/item models, loot tables, and self-drop behavior.
 - Expanded readable Bundle contents tooltip listing up to six stored stacks while retaining the vanilla visual preview and capacity bar.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
@@ -39,8 +39,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Dedicated preview/confirmation screen for Cartography Table upgrades (the current flow upgrades immediately after a valid table interaction).
 - Live-client verification of screen layout, map preview, and tier-specific item appearance.
 - Registered Map Pin item with a custom 32×32 pixel-art icon and an iron-ingot crafting recipe.
-- Reusable Map Pin waypoint placement: hold a Map Book in the other hand, then use the pin to add a waypoint to the most recently stored map. An anvil custom name becomes the waypoint name, and a vanilla dyeing recipe stores the pin's RGB dye color on the waypoint.
-- Choosing a specific destination map for each new waypoint from an in-screen selector.
+- Reusable Map Pin waypoint placement: hold a Map Book in the other hand, use the pin, select the exact destination map in the picker, and confirm. The server validates the selected entry and records the player's current position. An anvil custom name becomes the waypoint name, and the pin's dye color is preserved.
 - Multiplayer waypoint sharing and synchronization.
 - Clearer bundle extraction/selection controls and a functional Map Frame.
 - Event-backed advancements for waypoint placement and inventory sorting, plus multiplayer behavior.
@@ -48,4 +47,4 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 ## Build and release status
 GitHub Actions runs gradle clean build on pushes and pull requests. A successful CI build confirms compilation and automated tests; it does not by itself confirm that every feature works in a live Minecraft client.
 
-The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. Bundle extraction controls, an interactive Map Frame, complete waypoint selection, multiplayer behavior, and live-client verification remain outside the current playable scope. The tier advancement chain and base Map Book recipe are now included. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
+The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. An interactive Map Frame, cross-player waypoint sharing, live-client verification, and release packaging remain outside the current verified scope. The vanilla Bundle's normal extraction/selection behavior is retained; the mod adds a readable contents tooltip without changing its capacity. The tier advancement chain and base Map Book recipe are now included. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
