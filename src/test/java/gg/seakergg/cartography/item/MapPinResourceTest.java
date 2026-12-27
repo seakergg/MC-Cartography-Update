@@ -32,7 +32,7 @@ class MapPinResourceTest {
         String definition = readResource("/assets/cartography/items/map_pin.json");
         String model = readResource("/assets/cartography/models/item/map_pin.json");
         assertTrue(definition.contains("cartography:item/map_pin"));
-        assertTrue(model.contains("minecraft:item/iron_nugget"));
+        assertTrue(model.contains("cartography:item/map_pin"));
     }
 
     @Test
@@ -69,6 +69,18 @@ class MapPinResourceTest {
                 assertEquals(32, image.getWidth(), "Unexpected texture width: " + path);
                 assertEquals(32, image.getHeight(), "Unexpected texture height: " + path);
             }
+        }
+    }
+
+    @Test
+    void customMapPinTextureIsA32By32Png() throws IOException {
+        try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(
+                "/assets/cartography/textures/item/map_pin.png")) {
+            assertNotNull(stream, "Missing custom Map Pin texture");
+            var image = javax.imageio.ImageIO.read(stream);
+            assertNotNull(image, "Invalid Map Pin PNG");
+            assertEquals(32, image.getWidth());
+            assertEquals(32, image.getHeight());
         }
     }
 
