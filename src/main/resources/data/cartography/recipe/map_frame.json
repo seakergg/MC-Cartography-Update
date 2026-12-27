@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "pattern": [
+    "PPP",
+    "PFP",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "F": "minecraft:item_frame"
+  },
+  "result": {
+    "id": "cartography:map_frame",
+    "count": 1
+  }
+}
