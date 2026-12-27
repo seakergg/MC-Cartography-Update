@@ -54,8 +54,13 @@
 - [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
 
 ## Milestone 5 — wider update features
-- [x] Register the initial Map Pin item and iron-ingot recipe.
-- [ ] Implement Map Pin waypoint placement, naming, and dye-color behavior.
+- [x] Register the Map Pin item and iron-ingot recipe.
+- [x] Add the vanilla crafting-dye recipe for Map Pins.
+- [x] Implement Map Pin waypoint placement using the Map Book in the other hand.
+- [x] Use the pin's anvil custom name as the waypoint label.
+- [x] Add vanilla dye crafting support and copy the dyed RGB color into the waypoint.
+- [x] Add a custom 32×32 Map Pin texture.
+- [ ] Add an in-screen map selector so players can choose which stored map receives a waypoint (current behavior targets the most recently stored map).
 - [ ] Inventory sorting.
 - [ ] Bundle usability improvements.
 - [ ] Map Stand, Map Frame, and Map Shelf.
