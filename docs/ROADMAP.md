@@ -34,8 +34,10 @@
 ## Milestone 4 — visuals and player UI
 - [x] Produce six 32×32 PNG tier texture assets.
 - [x] Refine the six book textures to share one silhouette with a narrow material-colored tier rim.
+- [x] Add six matching tier models and component-driven item model selection.
+- [x] Synchronize the Map Book tier's custom model data with its saved contents.
+- [x] Add automated checks for the six model-to-texture mappings.
 - [ ] Verify the final textures in a live Minecraft client.
-- [ ] Add dynamic tier-specific item model selection.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
 - [ ] Add the Map Book screen, map list, and map preview.
