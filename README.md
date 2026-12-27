@@ -39,6 +39,8 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Replaced all grove block textures with detailed 32×32 pixel art in the SeakR palette.
 - Added a randomized vertical material-rule gradient that blends vanilla Stone into Verdant Stone between Y=42 and Y=18, while preserving the bedrock floor.
 - Added a custom Verdant tree configured feature and placed feature, plus moss and glow-blossom ground decoration.
+- Increased Verdant tree trunk height and canopy radius for a fuller, more distinctive grove silhouette.
+- Increased moss patch attempts and patch frequency to create more continuous, naturally scattered forest-floor coverage.
 - The biome has deep teal water/fog, emerald vegetation tints, a subdued cave-like ambient mood, and Wayfinder spawns.
 - Added matching pixel-art block textures, blockstates, models, loot tables, and English names.
 
