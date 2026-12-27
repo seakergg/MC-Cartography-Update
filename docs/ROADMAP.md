@@ -68,7 +68,9 @@
 - [x] Independent main-inventory and hotbar sorting actions; each action leaves the other section unchanged.
 - [x] Add an expanded readable Bundle contents list to the client tooltip while preserving the vanilla icon preview and capacity bar.
 - [ ] Add clearer bundle item extraction/selection controls without changing vanilla capacity.
-- [ ] Map Stand, Map Frame, and Map Shelf.
+- [x] Register a craftable decorative Map Stand block with block state, model, item definition, loot table, and English name.
+- [x] Register a craftable Map Shelf block with block state, model, item definition, loot table, and English name.
+- [ ] Implement Map Frame as an actual map-holding display with persistence and interaction.
 - [ ] Exploration statistics and multiplayer sharing rules.
 
 ## Release gate
