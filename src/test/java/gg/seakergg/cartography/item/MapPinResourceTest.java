@@ -19,6 +19,15 @@ class MapPinResourceTest {
     }
 
     @Test
+    void mapBookHasASurvivalCraftingRecipe() throws IOException {
+        String recipe = readResource("/data/cartography/recipe/map_book.json");
+        assertTrue(recipe.contains("\"minecraft:crafting_shaped\""));
+        assertTrue(recipe.contains("\"minecraft:paper\""));
+        assertTrue(recipe.contains("\"minecraft:leather\""));
+        assertTrue(recipe.contains("\"id\": \"cartography:map_book\""));
+    }
+
+    @Test
     void dyeRecipePreservesTheMapPinAndAcceptsVanillaDyes() throws IOException {
         String recipe = readResource("/data/cartography/recipe/map_pin_dye.json");
         assertTrue(recipe.contains("\"minecraft:crafting_dye\""));
