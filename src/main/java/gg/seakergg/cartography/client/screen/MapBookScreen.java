@@ -71,17 +71,17 @@ public final class MapBookScreen extends Screen {
 
     private void selectMap(String mapId) {
         this.selectedMapId = mapId;
-        this.rebuildWidgets();
+        this.refreshControls();
     }
 
     private void changePage(int delta) {
         MapBookContents contents = MapBookItem.getContents(this.bookStack);
         int pageCount = Math.max(1, (contents.maps().size() + PAGE_SIZE - 1) / PAGE_SIZE);
         this.page = Math.max(0, Math.min(pageCount - 1, this.page + delta));
-        this.rebuildWidgets();
+        this.refreshControls();
     }
 
-    private void rebuildWidgets() {
+    private void refreshControls() {
         this.clearWidgets();
         this.init();
     }
