@@ -68,6 +68,13 @@ class MapPinResourceTest {
         assertTrue(definition.contains("cartography:item/map_book_leather"));
     }
 
+    @Test
+    void fabricMetadataRegistersTheClientOnlyMapBookScreenEntrypoint() throws IOException {
+        String metadata = readResource("/fabric.mod.json");
+        assertTrue(metadata.contains("\"client\""));
+        assertTrue(metadata.contains("gg.seakergg.cartography.client.CartographyClient"));
+    }
+
     private static String readResource(String path) throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
             assertNotNull(stream, "Missing resource: " + path);
