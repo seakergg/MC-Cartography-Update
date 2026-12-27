@@ -26,6 +26,8 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart backRightLeg;
     private final ModelPart crest;
     private final ModelPart tail;
+    private final ModelPart leftEar;
+    private final ModelPart rightEar;
 
     public WayfinderModel(ModelPart root) {
         super(root);
@@ -37,6 +39,8 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
         this.backRightLeg = root.getChild("back_right_leg");
         this.crest = root.getChild("crest");
         this.tail = root.getChild("tail");
+        this.leftEar = root.getChild("left_ear");
+        this.rightEar = root.getChild("right_ear");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -50,10 +54,16 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
 
         root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(36, 16).addBox(-3.0F, -3.0F, -4.0F, 6.0F, 6.0F, 6.0F)
-                .texOffs(36, 30).addBox(-1.0F, 0.0F, -6.0F, 2.0F, 2.0F, 3.0F)
-                .texOffs(48, 30).addBox(-4.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F)
-                .texOffs(56, 30).addBox(2.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
+                .texOffs(36, 30).addBox(-1.0F, 0.0F, -6.0F, 2.0F, 2.0F, 3.0F),
                 PartPose.offset(0.0F, 15.0F, -6.0F));
+
+        root.addOrReplaceChild("left_ear", CubeListBuilder.create()
+                .texOffs(48, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
+                PartPose.offset(3.0F, 15.0F, -6.0F));
+
+        root.addOrReplaceChild("right_ear", CubeListBuilder.create()
+                .texOffs(56, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
+                PartPose.offset(-3.0F, 15.0F, -6.0F));
 
         root.addOrReplaceChild("crest", CubeListBuilder.create()
                 .texOffs(0, 34).addBox(-1.0F, -4.0F, -1.0F, 2.0F, 5.0F, 2.0F)
@@ -100,5 +110,13 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
         this.tail.yRot = Mth.sin(idle * 0.09F) * 0.18F + Mth.cos(swing) * 0.12F * amount;
         this.tail.xRot = -0.12F + Mth.sin(idle * 0.07F) * 0.035F
                 - amount * 0.08F;
+
+        // Small, alternating ear flicks make the animal feel alert without looking frantic.
+        float earFlick = Mth.sin(idle * 0.19F) * 0.045F;
+        float earListening = Mth.cos(idle * 0.055F) * 0.025F;
+        this.leftEar.zRot = -0.08F + earFlick + earListening;
+        this.rightEar.zRot = 0.08F - earFlick + earListening;
+        this.leftEar.xRot = Mth.sin(idle * 0.13F) * 0.025F;
+        this.rightEar.xRot = -Mth.sin(idle * 0.13F) * 0.025F;
     }
 }
