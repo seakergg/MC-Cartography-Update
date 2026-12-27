@@ -63,13 +63,14 @@
 - [x] Use the pin's anvil custom name as the waypoint label.
 - [x] Add vanilla dye crafting support and copy the dyed RGB color into the waypoint.
 - [x] Add a custom 32×32 Map Pin texture.
-- [ ] Add an in-screen map selector so players can choose which stored map receives a waypoint (current behavior targets the most recently stored map).
+- [x] Add an in-screen destination selector so players choose exactly which stored map receives a waypoint.
+- [x] Validate waypoint placement on the server and synchronize the changed Map Book inventory back to its owner.
 - [x] Server-authoritative inventory sorting with identical-component stack merging.
 - [x] Independent main-inventory and hotbar sorting actions; each action leaves the other section unchanged.
 - [x] Add an expanded readable Bundle contents list to the client tooltip while preserving the vanilla icon preview and capacity bar.
 - [ ] Add clearer bundle item extraction/selection controls without changing vanilla capacity.
-- [x] Register a craftable decorative Map Stand block with block state, model, item definition, loot table, and English name.
-- [x] Register a craftable Map Shelf block with block state, model, item definition, loot table, and English name.
+- [x] Register a craftable Map Stand with custom 3D model, outline/collision shape, item definition, loot table, and English name.
+- [x] Register a craftable Map Shelf with custom 3D model, outline/collision shape, item definition, loot table, and English name.
 - [ ] Implement Map Frame as an actual map-holding display with persistence and interaction.
 - [ ] Exploration statistics and multiplayer sharing rules.
 
