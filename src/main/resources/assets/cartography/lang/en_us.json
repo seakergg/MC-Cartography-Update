@@ -22,5 +22,19 @@
   "gui.cartography.inventory.sort_hotbar": "Sort hotbar",
   "gui.cartography.map_book.import_map": "Import map",
   "message.cartography.inventory.sorted_main": "Main inventory sorted. Hotbar left unchanged.",
-  "message.cartography.inventory.sorted_hotbar": "Hotbar sorted independently."
+  "message.cartography.inventory.sorted_hotbar": "Hotbar sorted independently.",
+  "advancement.cartography.cartographer.title": "Cartographer",
+  "advancement.cartography.cartographer.description": "Create your first Map Book.",
+  "advancement.cartography.growing_collection.title": "Growing Collection",
+  "advancement.cartography.growing_collection.description": "Upgrade your Map Book with copper.",
+  "advancement.cartography.master_cartographer.title": "Master Cartographer",
+  "advancement.cartography.master_cartographer.description": "Upgrade your Map Book with iron.",
+  "advancement.cartography.addicted_to_exploring.title": "Aren't it a bit addicted to exploring?",
+  "advancement.cartography.addicted_to_exploring.description": "Reach the gold Map Book tier.",
+  "advancement.cartography.diamond_atlas.title": "I didn't think anyone will get this advancement",
+  "advancement.cartography.diamond_atlas.description": "Reach the diamond Map Book tier.",
+  "advancement.cartography.wat_da_hail_u_say.title": "Wat da hail u say?",
+  "advancement.cartography.wat_da_hail_u_say.description": "Reach the hidden Netherite Map Book tier.",
+  "advancement.cartography.mark_my_words.title": "Mark My Words",
+  "advancement.cartography.mark_my_words.description": "Obtain a Map Pin and mark a place worth remembering."
 }
