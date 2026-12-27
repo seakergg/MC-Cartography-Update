@@ -55,6 +55,16 @@ public final class MapBookScreen extends Screen {
             ).bounds(left + 12, top + 48 + (index - start) * 20, PANEL_WIDTH - 24, 18).build());
         }
 
+        MapBookContents.MapEntry selected = selectedMap(contents);
+        int detailTop = top + 52 + PAGE_SIZE * 20 + 8;
+        int controlsTop = this.height - 58 - 26;
+        if (selected != null && controlsTop > detailTop + 28) {
+            this.addRenderableWidget(Button.builder(
+                    Component.translatable("gui.cartography.map_book.remove"),
+                    button -> this.removeSelectedMap()
+            ).bounds(left + 14, controlsTop, 132, 18).build());
+        }
+
         if (this.page > 0) {
             this.addRenderableWidget(Button.builder(
                     Component.literal("<"),
@@ -84,6 +94,13 @@ public final class MapBookScreen extends Screen {
     private void refreshControls() {
         this.clearWidgets();
         this.init();
+    }
+
+    private void removeSelectedMap() {
+        if (this.selectedMapId == null) return;
+        MapBookItem.removeMap(this.bookStack, this.selectedMapId);
+        this.selectedMapId = null;
+        this.refreshControls();
     }
 
     @Override
@@ -126,8 +143,9 @@ public final class MapBookScreen extends Screen {
                             selected.scale(), selected.waypoints().size()),
                     left + 14, detailTop + 14, 0xFFD6C7A1);
 
+            int controlsTop = footerTop - 26;
             int availableWaypointRows = Math.max(0,
-                    Math.min(3, (footerTop - (detailTop + 24)) / 14));
+                    Math.min(3, (controlsTop - (detailTop + 24)) / 14));
             for (int index = 0; index < Math.min(availableWaypointRows, selected.waypoints().size()); index++) {
                 MapBookContents.Waypoint waypoint = selected.waypoints().get(index);
                 String waypointLabel = "• " + waypoint.name() + "  "
