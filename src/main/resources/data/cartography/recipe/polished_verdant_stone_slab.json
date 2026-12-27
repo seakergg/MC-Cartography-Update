@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "cartography:polished_verdant_stone"
+    }
+  },
+  "result": {
+    "id": "cartography:polished_verdant_stone_slab",
+    "count": 6
+  }
+}
