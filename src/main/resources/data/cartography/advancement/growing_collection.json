@@ -1,0 +1,44 @@
+{
+  "parent": "cartography:cartographer",
+  "display": {
+    "icon": {
+      "id": "cartography:map_book",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "copper"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.cartography.growing_collection.title"
+    },
+    "description": {
+      "translate": "advancement.cartography.growing_collection.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "upgrade_to_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cartography:map_book",
+            "components": {
+              "minecraft:custom_model_data": {
+                "strings": [
+                  "copper"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
