@@ -35,6 +35,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Wayfinder drops 1–2 Verdant Leaves instead of ink-related loot.
 - Wayfinders can now breed with Sweet Berries; the breeding AI and juvenile parent-following behavior are both registered.
 - The Wayfinder model now includes an animated leaf-tipped tail, gentle idle movement, and a subtle body bob while walking.
+- Glow Blossom ground patches now cover a wider area and generate more frequently, adding brighter cyan-green accents through the grove floor.
 - One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
 - Added the uncommon SeakR Verdant Grove biome through TerraBlender's 26.3 biome-region API.
 - Added five custom blocks: Verdant Moss (carpet-like ground cover), Verdant Log, Verdant Leaves, light-emitting Glow Blossom, and Verdant Stone.
