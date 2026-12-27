@@ -4,19 +4,21 @@ import gg.seakergg.cartography.component.MapBookComponents;
 import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookCodec;
 import gg.seakergg.cartography.book.MapBookContents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
 
 import java.io.IOException;
 import java.util.Base64;
+import java.util.List;
 
 /** Item implementation and safe content operations for persistent Map Book data. */
 public final class MapBookItem extends Item {
     public MapBookItem(Properties properties) {
-        super(properties.stacksTo(1).component(
-                MapBookComponents.MAP_BOOK_DATA,
-                encodeDefaultContents()
-        ));
+        super(properties.stacksTo(1)
+                .component(MapBookComponents.MAP_BOOK_DATA, encodeDefaultContents())
+                .component(DataComponents.CUSTOM_MODEL_DATA, modelDataFor(BookTier.LEATHER)));
     }
 
     public static MapBookContents getContents(ItemStack stack) {
@@ -30,16 +32,21 @@ public final class MapBookItem extends Item {
         }
     }
 
-    /** Replaces the complete contents in one component update. */
+    /** Replaces saved contents and the client-side tier model selector together. */
     public static void setContents(ItemStack stack, MapBookContents contents) {
         requireMapBook(stack);
         if (contents == null) throw new IllegalArgumentException("Map Book contents are required");
+        final String encoded;
         try {
-            stack.set(MapBookComponents.MAP_BOOK_DATA,
-                    Base64.getEncoder().encodeToString(MapBookCodec.encode(contents)));
+            encoded = Base64.getEncoder().encodeToString(MapBookCodec.encode(contents));
         } catch (IOException exception) {
             throw new IllegalStateException("Could not encode Map Book contents.", exception);
         }
+
+        // Prepare both values before mutating the stack so validation/encoding failures are atomic.
+        CustomModelData modelData = modelDataFor(contents.tier());
+        stack.set(MapBookComponents.MAP_BOOK_DATA, encoded);
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, modelData);
     }
 
     public static BookTier getTier(ItemStack stack) {
@@ -70,6 +77,10 @@ public final class MapBookItem extends Item {
     /** Upgrades only after validation and writes the new tier while preserving all entries. */
     public static void upgrade(ItemStack stack, String ingredientItemId) {
         setContents(stack, getContents(stack).upgrade(ingredientItemId));
+    }
+
+    private static CustomModelData modelDataFor(BookTier tier) {
+        return new CustomModelData(List.of(), List.of(), List.of(tier.modelKey()), List.of());
     }
 
     private static void requireMapBook(ItemStack stack) {
