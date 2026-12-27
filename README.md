@@ -30,7 +30,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
-## Still in development
+## New wildlife: Wayfinder\n- Added the Wayfinder, a small passive woodland animal with a custom 64×64 pixel-art texture and a four-legged, moss-crested model.\n- Naturally spawns in old-growth pine/spruce taiga and birch forests.\n- Follows players holding paper, filled maps, or a Map Book; sweet berries allow breeding.\n- Offers one glow ink sac for one paper, with a five-minute per-mob cooldown. The cooldown persists across saves.\n- Drops paper and a small chance of glow ink sacs through its entity loot table.\n\n## Still in development
 - Full multiplayer editing synchronization for every Map Book action beyond the implemented server-validated map import.
 - Dedicated preview/confirmation screen for Cartography Table upgrades (the current flow upgrades immediately after a valid table interaction).
 - Live-client verification of screen layout, map preview, and tier-specific item appearance.
