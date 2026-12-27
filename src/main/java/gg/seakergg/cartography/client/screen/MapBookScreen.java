@@ -4,6 +4,7 @@ import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
 import gg.seakergg.cartography.network.ImportMapPayload;
+import gg.seakergg.cartography.network.ManageMapBookPayload;
 import gg.seakergg.cartography.network.SortInventoryPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -159,15 +160,18 @@ public final class MapBookScreen extends Screen {
         if (this.selectedMapId == null || this.renameInput == null) return;
         String newName = this.renameInput.getValue().trim();
         if (newName.isEmpty()) return;
-        MapBookItem.renameMap(this.bookStack, this.selectedMapId, newName);
-        this.refreshControls();
+        if (!ClientPlayNetworking.canSend(ManageMapBookPayload.TYPE)) return;
+        ClientPlayNetworking.send(new ManageMapBookPayload(
+                this.bookInMainHand, "rename", this.selectedMapId, newName));
+        this.onClose();
     }
 
     private void removeSelectedMap() {
         if (this.selectedMapId == null) return;
-        MapBookItem.removeMap(this.bookStack, this.selectedMapId);
-        this.selectedMapId = null;
-        this.refreshControls();
+        if (!ClientPlayNetworking.canSend(ManageMapBookPayload.TYPE)) return;
+        ClientPlayNetworking.send(new ManageMapBookPayload(
+                this.bookInMainHand, "remove", this.selectedMapId, ""));
+        this.onClose();
     }
 
     @Override
