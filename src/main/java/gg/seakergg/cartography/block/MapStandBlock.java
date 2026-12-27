@@ -19,7 +19,7 @@ public final class MapStandBlock extends Block {
     public MapStandBlock(Properties properties) { super(properties); }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
                                   CollisionContext context) {
         return SHAPE;
     }
