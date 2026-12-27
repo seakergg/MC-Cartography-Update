@@ -44,5 +44,9 @@
   "item.cartography.map_stand": "Map Stand",
   "item.cartography.map_shelf": "Map Shelf",
   "tooltip.cartography.map_stand": "A wooden stand for your map room.",
-  "tooltip.cartography.map_shelf": "A shelf for storing cartographic supplies."
+  "tooltip.cartography.map_shelf": "A shelf for storing cartographic supplies.",
+  "gui.cartography.waypoint_selector.title": "Choose a map",
+  "gui.cartography.waypoint_selector.hint": "Select which stored map should receive this waypoint.",
+  "gui.cartography.waypoint_selector.confirm": "Place waypoint",
+  "message.cartography.map_pin.no_destination": "Choose a map in your Map Book first."
 }
