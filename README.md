@@ -45,7 +45,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Verdant Log now uses an axis-aware pillar blockstate, with separate bark and 32×32 end-grain textures so logs orient correctly when placed horizontally or vertically.
 - Added a randomized vertical material-rule gradient that blends vanilla Stone into Verdant Stone between Y=42 and Y=18, while preserving the bedrock floor.
 - Added a custom Verdant tree configured feature and placed feature, plus moss and glow-blossom ground decoration.
-- Increased Verdant tree trunk height and canopy radius for a fuller, more distinctive grove silhouette.
+- Added a second, taller and narrower Verdant tree variant alongside the original broad-canopy tree, creating more varied grove silhouettes.
 - Increased moss patch attempts and patch frequency to create more continuous, naturally scattered forest-floor coverage.
 - The biome has deep teal water/fog, emerald vegetation tints, a subdued cave-like ambient mood, and Wayfinder spawns.
 - Added matching pixel-art block textures, blockstates, models, loot tables, and English names.
