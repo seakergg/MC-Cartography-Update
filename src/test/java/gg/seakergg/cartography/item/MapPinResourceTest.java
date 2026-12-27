@@ -47,6 +47,27 @@ class MapPinResourceTest {
         }
     }
 
+    @Test
+    void mapBookItemDefinitionSelectsAllSixTierModels() throws IOException {
+        String definition = readResource("/assets/cartography/items/map_book.json");
+        assertTrue(definition.contains("\"type\": \"minecraft:select\""));
+        assertTrue(definition.contains("\"property\": \"minecraft:custom_model_data\""));
+        assertTrue(definition.contains("\"index\": 0"));
+
+        String[] tiers = {"leather", "copper", "iron", "gold", "diamond", "netherite"};
+        for (String tier : tiers) {
+            assertTrue(definition.contains("\"when\": \"" + tier + "\""),
+                    "Missing tier selector: " + tier);
+            assertTrue(definition.contains("cartography:item/map_book_" + tier),
+                    "Missing tier model reference: " + tier);
+
+            String model = readResource("/assets/cartography/models/item/map_book_" + tier + ".json");
+            assertTrue(model.contains("cartography:item/map_book_" + tier),
+                    "Model does not use its matching tier texture: " + tier);
+        }
+        assertTrue(definition.contains("cartography:item/map_book_leather"));
+    }
+
     private static String readResource(String path) throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
             assertNotNull(stream, "Missing resource: " + path);
