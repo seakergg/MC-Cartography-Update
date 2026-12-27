@@ -37,10 +37,12 @@
 - [x] Add six matching tier models and component-driven item model selection.
 - [x] Synchronize the Map Book tier's custom model data with its saved contents.
 - [x] Add automated checks for the six model-to-texture mappings.
-- [ ] Verify the final textures in a live Minecraft client.
+- [x] Add a client-only Map Book index screen opened from the held item.
+- [x] Add paginated read-only map name, scale, and waypoint-count listing.
+- [ ] Add map selection, map preview, rename, and remove controls.
+- [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
-- [ ] Add the Map Book screen, map list, and map preview.
 - [ ] Connect real filled-map ItemStacks to stored entries.
 
 ## Milestone 5 — wider update features
