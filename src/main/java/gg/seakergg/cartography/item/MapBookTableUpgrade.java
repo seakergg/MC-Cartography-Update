@@ -10,28 +10,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 
 /** Handles the Map Book's material progression at a vanilla Cartography Table. */
 public final class MapBookTableUpgrade {
     private MapBookTableUpgrade() {}
 
     public static void register() {
-        UseBlockCallback.EVENT.register((player, level, hand, hit) ->
-                tryUpgrade(player, level, hand));
-    }
-
-    private static InteractionResult tryUpgrade(Player player, Level level, InteractionHand hand) {
-        if (player.isSpectator()) return InteractionResult.PASS;
-        if (!level.getBlockState(player.blockPosition()).is(Blocks.CARTOGRAPHY_TABLE)) {
-            // The callback supplies the clicked block position through its hit result.
-            return InteractionResult.PASS;
-        }
-        return InteractionResult.PASS;
+        UseBlockCallback.EVENT.register(MapBookTableUpgrade::tryUpgrade);
     }
 
     private static InteractionResult tryUpgrade(
-            Player player, Level level, InteractionHand hand,
-            net.minecraft.world.phys.BlockHitResult hit) {
+            Player player, Level level, InteractionHand hand, BlockHitResult hit) {
         if (player.isSpectator()
                 || !level.getBlockState(hit.getBlockPos()).is(Blocks.CARTOGRAPHY_TABLE)) {
             return InteractionResult.PASS;
@@ -51,15 +41,15 @@ public final class MapBookTableUpgrade {
 
         BookTier current = MapBookItem.getTier(book);
         BookTier next = current.next().orElse(null);
-        if (next == null
-                || !next.upgradeIngredient().equals(BuiltInRegistries.ITEM.getKey(material.getItem()).toString())) {
+        String materialId = BuiltInRegistries.ITEM.getKey(material.getItem()).toString();
+        if (next == null || !next.upgradeIngredient().equals(materialId)) {
             return InteractionResult.PASS;
         }
 
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         try {
-            MapBookItem.upgrade(book, BuiltInRegistries.ITEM.getKey(material.getItem()).toString());
+            MapBookItem.upgrade(book, materialId);
             if (!player.getAbilities().instabuild) material.shrink(1);
             player.sendSystemMessage(Component.translatable(
                     "message.cartography.map_book.upgraded", next.modelKey()));
