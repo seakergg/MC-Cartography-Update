@@ -29,7 +29,7 @@ public record ImportMapPayload(boolean bookInMainHand) implements CustomPacketPa
     }
 
     public static void register() {
-        PayloadTypeRegistry.playC2S().register(TYPE, CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) ->
                 importFromOtherHand(context.player(), payload.bookInMainHand()));
     }
