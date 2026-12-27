@@ -3,14 +3,19 @@ package gg.seakergg.cartography.client.screen;
 import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
+import gg.seakergg.cartography.network.ImportMapPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.saveddata.maps.MapId;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 import java.util.List;
 
@@ -19,16 +24,18 @@ public final class MapBookScreen extends Screen {
     private static final int PAGE_SIZE = 6;
     private static final int PANEL_WIDTH = 300;
     private final ItemStack bookStack;
+    private final boolean bookInMainHand;
     private int page;
     private String selectedMapId;
     private EditBox renameInput;
 
-    public MapBookScreen(ItemStack bookStack) {
+    public MapBookScreen(ItemStack bookStack, boolean bookInMainHand) {
         super(Component.translatable("item.cartography.map_book"));
         if (bookStack == null || bookStack.isEmpty() || !(bookStack.getItem() instanceof MapBookItem)) {
             throw new IllegalArgumentException("A Map Book stack is required");
         }
         this.bookStack = bookStack;
+        this.bookInMainHand = bookInMainHand;
     }
 
     @Override
@@ -46,10 +53,12 @@ public final class MapBookScreen extends Screen {
         ).bounds(this.width / 2 - 100, this.height - 32, 200, 20).build());
 
         Minecraft minecraft = Minecraft.getInstance();
+        ItemStack otherHand = minecraft.player == null ? ItemStack.EMPTY
+                : (this.bookInMainHand ? minecraft.player.getOffhandItem() : minecraft.player.getMainHandItem());
         if (minecraft.player != null && minecraft.level != null
-                && minecraft.player.getOffhandItem().getItem() instanceof MapItem) {
+                && otherHand.getItem() instanceof MapItem) {
             this.addRenderableWidget(Button.builder(
-                    Component.translatable("gui.cartography.map_book.add_offhand"),
+                    Component.translatable("gui.cartography.map_book.add_other_hand"),
                     button -> this.addOffhandMap()
             ).bounds(left + PANEL_WIDTH - 98, top + 34, 90, 18).build());
         }
@@ -65,7 +74,7 @@ public final class MapBookScreen extends Screen {
             this.addRenderableWidget(Button.builder(
                     Component.literal((mapId.equals(this.selectedMapId) ? "› " : "") + label),
                     button -> this.selectMap(mapId)
-            ).bounds(left + 12, top + 48 + (index - start) * 20, PANEL_WIDTH - 24, 18).build());
+            ).bounds(left + 12, top + 48 + (index - start) * 20, 132, 18).build());
         }
 
         MapBookContents.MapEntry selected = selectedMap(contents);
@@ -104,10 +113,13 @@ public final class MapBookScreen extends Screen {
     private void addOffhandMap() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) return;
-        ItemStack offhandMap = minecraft.player.getOffhandItem();
-        if (!(offhandMap.getItem() instanceof MapItem)) return;
-        MapBookItem.addFilledMap(this.bookStack, offhandMap, minecraft.level);
-        this.refreshControls();
+        ItemStack otherHand = this.bookInMainHand
+                ? minecraft.player.getOffhandItem()
+                : minecraft.player.getMainHandItem();
+        if (!(otherHand.getItem() instanceof MapItem)) return;
+        if (!ClientPlayNetworking.canSend(ImportMapPayload.TYPE)) return;
+        ClientPlayNetworking.send(new ImportMapPayload(this.bookInMainHand));
+        this.onClose();
     }
 
     private void selectMap(String mapId) {
@@ -164,6 +176,29 @@ public final class MapBookScreen extends Screen {
 
         List<MapBookContents.MapEntry> maps = contents.maps();
         int pageCount = Math.max(1, (maps.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        MapBookContents.MapEntry selectedPreview = selectedMap(contents);
+        int previewLeft = left + 156;
+        int previewTop = top + 50;
+        graphics.fill(previewLeft, previewTop, right - 8, previewTop + 128, 0xFF171B20);
+        graphics.outline(previewLeft, previewTop, right - 8 - previewLeft, 128, 0xFF777D83);
+        if (selectedPreview != null) {
+            MapRenderState mapState = createMapRenderState(selectedPreview);
+            if (mapState != null) {
+                graphics.pose().pushMatrix();
+                graphics.pose().translate(previewLeft + 6, previewTop + 6);
+                graphics.pose().scale(0.9F, 0.9F);
+                graphics.map(mapState);
+                graphics.pose().popMatrix();
+            } else {
+                graphics.centeredText(this.font,
+                        Component.translatable("gui.cartography.map_book.preview_unavailable"),
+                        previewLeft + 66, previewTop + 58, 0xFFB8C0C8);
+            }
+        } else {
+            graphics.centeredText(this.font,
+                    Component.translatable("gui.cartography.map_book.preview_empty"),
+                    previewLeft + 66, previewTop + 58, 0xFFB8C0C8);
+        }
         if (maps.isEmpty()) {
             graphics.centeredText(this.font, Component.translatable("gui.cartography.map_book.empty"),
                     this.width / 2, top + 76, 0xFFB8C0C8);
@@ -200,6 +235,22 @@ public final class MapBookScreen extends Screen {
 
         // Draw widgets last so the panel background never covers interactive controls.
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    }
+
+    private MapRenderState createMapRenderState(MapBookContents.MapEntry entry) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || !entry.mapId().startsWith("minecraft:map/")) return null;
+        try {
+            int numericId = Integer.parseInt(entry.mapId().substring("minecraft:map/".length()));
+            MapId mapId = new MapId(numericId);
+            MapItemSavedData data = minecraft.level.getMapData(mapId);
+            if (data == null) return null;
+            MapRenderState state = new MapRenderState();
+            minecraft.getMapRenderer().extractRenderState(mapId, data, state);
+            return state;
+        } catch (NumberFormatException exception) {
+            return null;
+        }
     }
 
     private MapBookContents.MapEntry selectedMap(MapBookContents contents) {
