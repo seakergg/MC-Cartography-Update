@@ -30,6 +30,8 @@ class MapPinResourceTest {
     void englishLanguageFileContainsTheMapPinName() throws IOException {
         String language = readResource("/assets/cartography/lang/en_us.json");
         assertTrue(language.contains("\"item.cartography.map_pin\": \"Map Pin\""));
+        assertTrue(language.contains("\"gui.cartography.map_book.map_details\""));
+        assertTrue(language.contains("\"gui.cartography.map_book.select_hint\""));
     }
 
     @Test
