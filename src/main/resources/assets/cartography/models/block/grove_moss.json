@@ -1,1 +1,1 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"cartography:block/grove_moss"}}
+{"parent":"minecraft:block/carpet","textures":{"wool":"cartography:block/grove_moss"}}
