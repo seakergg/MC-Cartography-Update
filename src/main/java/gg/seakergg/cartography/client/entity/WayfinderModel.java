@@ -92,9 +92,11 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
 
         this.body.y = 17.0F + Mth.sin(swing * 2.0F) * 0.35F * amount
                 + Mth.sin(idle * 0.08F) * 0.12F;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
-        this.head.xRot = state.xRot * Mth.DEG_TO_RAD + Mth.sin(idle * 0.11F) * 0.025F;
-        this.crest.zRot = Mth.sin(idle * 0.08F) * 0.07F;
+        this.head.yRot = state.yRot * Mth.DEG_TO_RAD + Mth.sin(idle * 0.045F) * 0.035F;
+        this.head.xRot = state.xRot * Mth.DEG_TO_RAD + Mth.sin(idle * 0.11F) * 0.025F
+                + Mth.cos(idle * 0.035F) * 0.018F;
+        this.crest.zRot = Mth.sin(idle * 0.08F) * 0.07F + Mth.cos(swing * 0.5F) * 0.025F * amount;
+        this.crest.xRot = Mth.sin(idle * 0.06F) * 0.035F;
         this.tail.yRot = Mth.sin(idle * 0.09F) * 0.18F + Mth.cos(swing) * 0.12F * amount;
         this.tail.xRot = -0.12F + Mth.sin(idle * 0.07F) * 0.035F
                 - amount * 0.08F;
