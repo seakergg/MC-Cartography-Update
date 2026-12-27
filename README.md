@@ -1,4 +1,4 @@
-# Minecraft 26.5: The Cartography Update
+# Minecraft 26.3: The Cartography Update
 
 **Less searching. More exploring.**
 
@@ -30,7 +30,17 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
-## New wildlife: Wayfinder\n- Added the Wayfinder, a small passive woodland animal with a custom 64×64 pixel-art texture and a four-legged, moss-crested model.\n- Naturally spawns in old-growth pine/spruce taiga and birch forests.\n- Follows players holding paper, filled maps, or a Map Book; sweet berries allow breeding.\n- Offers one glow ink sac for one paper, with a five-minute per-mob cooldown. The cooldown persists across saves.\n- Drops paper and a small chance of glow ink sacs through its entity loot table.\n\n## Still in development
+## SeakR wildlife and biome: Verdant Grove
+- Wayfinder recolored with a SeakR palette: deep forest teal, emerald, cyan highlights, and restrained violet accents.
+- Wayfinder drops 1–2 Verdant Leaves instead of ink-related loot.
+- One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
+- Added the uncommon SeakR Verdant Grove biome through TerraBlender's 26.3 biome-region API.
+- Added four custom blocks: Verdant Moss (carpet-like ground cover), Verdant Log, Verdant Leaves, and light-emitting Glow Blossom.
+- Added a custom Verdant tree configured feature and placed feature, plus moss and glow-blossom ground decoration.
+- The biome has deep teal water/fog, emerald vegetation tints, a subdued cave-like ambient mood, and Wayfinder spawns.
+- Added matching pixel-art block textures, blockstates, models, loot tables, and English names.
+
+## Still in development
 - Full multiplayer editing synchronization for every Map Book action beyond the implemented server-validated map import.
 - Dedicated preview/confirmation screen for Cartography Table upgrades (the current flow upgrades immediately after a valid table interaction).
 - Live-client verification of screen layout, map preview, and tier-specific item appearance.
