@@ -27,6 +27,9 @@ public final class VerdantGroveBlocks {
     public static final Block GLOW_BLOSSOM = register("glow_blossom",
             properties -> new Block(properties.noOcclusion().noCollission()
                     .lightLevel(state -> 9).strength(0.1F).sound(SoundType.GRASS)));
+    public static final Block VERDANT_STONE = register("verdant_stone",
+            properties -> new Block(properties.strength(1.8F, 6.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
     private VerdantGroveBlocks() {}
 
