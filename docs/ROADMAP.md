@@ -45,7 +45,7 @@
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
-- [ ] Connect real filled-map ItemStacks to stored entries.
+- [x] Add a vanilla filled-map metadata adapter using its world MapId and scale.\n- [x] Add an in-screen action to import the offhand filled map without consuming it.\n- [ ] Render actual filled-map previews and verify the import flow in a live client.
 
 ## Milestone 5 — wider update features
 - [x] Register the initial Map Pin item and iron-ingot recipe.
