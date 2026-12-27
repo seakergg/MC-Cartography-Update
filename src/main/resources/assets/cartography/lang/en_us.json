@@ -8,5 +8,7 @@
   "gui.cartography.map_book.remove": "Remove from book",
   "gui.cartography.map_book.rename": "Rename",
   "gui.cartography.map_book.rename_hint": "Map name",
-  "gui.cartography.map_book.add_offhand": "Add offhand map"
+  "gui.cartography.map_book.add_other_hand": "Add other-hand map",
+  "gui.cartography.map_book.preview_unavailable": "Map preview unavailable",
+  "gui.cartography.map_book.preview_empty": "Select a map"
 }
