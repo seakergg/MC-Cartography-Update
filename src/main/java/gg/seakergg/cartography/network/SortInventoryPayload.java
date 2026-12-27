@@ -44,7 +44,7 @@ public record SortInventoryPayload(boolean hotbarOnly) implements CustomPacketPa
         List<ItemStack> stacks = new ArrayList<>();
 
         for (int slot = start; slot < end; slot++) {
-            ItemStack stack = inventory.items.get(slot);
+            ItemStack stack = inventory.getItem(slot);
             if (!stack.isEmpty()) stacks.add(stack.copy());
         }
 
@@ -66,7 +66,7 @@ public record SortInventoryPayload(boolean hotbarOnly) implements CustomPacketPa
                 .thenComparing(stack -> stack.getHoverName().getString()));
 
         for (int slot = start; slot < end; slot++) {
-            inventory.items.set(slot, slot - start < stacks.size()
+            inventory.setItem(slot, slot - start < stacks.size()
                     ? stacks.get(slot - start) : ItemStack.EMPTY);
         }
         inventory.setChanged();
