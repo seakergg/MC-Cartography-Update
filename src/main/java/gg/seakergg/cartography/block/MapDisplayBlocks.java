@@ -20,11 +20,11 @@ public final class MapDisplayBlocks {
 
     public static final Block MAP_STAND = registerBlock(
             MAP_STAND_BLOCK_KEY, MAP_STAND_ITEM_KEY,
-            new Block(BlockBehaviour.Properties.of().setId(MAP_STAND_BLOCK_KEY)
+            new MapStandBlock(BlockBehaviour.Properties.of().setId(MAP_STAND_BLOCK_KEY)
                     .strength(1.5F).sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final Block MAP_SHELF = registerBlock(
             MAP_SHELF_BLOCK_KEY, MAP_SHELF_ITEM_KEY,
-            new Block(BlockBehaviour.Properties.of().setId(MAP_SHELF_BLOCK_KEY)
+            new MapShelfBlock(BlockBehaviour.Properties.of().setId(MAP_SHELF_BLOCK_KEY)
                     .strength(1.5F).sound(net.minecraft.world.level.block.SoundType.WOOD)));
 
     private MapDisplayBlocks() {}
