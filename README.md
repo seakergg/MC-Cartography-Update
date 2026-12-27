@@ -24,12 +24,12 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Six matching item models and a Minecraft 26.3 minecraft:select item definition.
 - Map Book tier data is mirrored into minecraft:custom_model_data strings, so the correct material-rim texture is selected when the book tier changes.
 - Initial client-only Map Book index screen, opened by right-clicking the book.
-- Paginated Map Book index with selectable map rows (6 per page), selected-map scale, waypoint count, and up to three waypoint coordinate entries.
+- Paginated Map Book index with selectable map rows (6 per page), selected-map scale, waypoint count, up to three waypoint coordinate entries, and a remove-from-book action.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
 - Selecting a map and rendering its actual map preview.
-- Rename and remove controls in the Map Book screen.
+- Rename control and actual filled-map preview in the Map Book screen.
 - Converting real Minecraft filled-map stacks into stored map entries.
 - Cartography Table upgrade interaction and ingredient consumption.
 - Live-client verification of screen layout and tier-specific item appearance.
