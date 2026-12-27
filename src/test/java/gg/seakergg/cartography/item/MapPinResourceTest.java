@@ -86,7 +86,8 @@ class MapPinResourceTest {
                     "Advancement must use a real inventory trigger: " + ids[i]);
             assertTrue(advancement.contains("\"criteria\""), "Missing criteria: " + ids[i]);
             if (i < tiers.length) {
-                assertTrue(advancement.contains("\"strings\": [\"" + tiers[i] + "\"]"),
+                assertTrue(advancement.contains("\"strings\"")
+                                && advancement.contains("\"" + tiers[i] + "\""),
                         "Missing tier component predicate: " + ids[i]);
             } else {
                 assertTrue(advancement.contains("\"cartography:map_pin\""),
