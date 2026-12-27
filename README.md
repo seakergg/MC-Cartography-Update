@@ -25,14 +25,14 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Map Book tier data is mirrored into minecraft:custom_model_data strings, so the correct material-rim texture is selected when the book tier changes.
 - Initial client-only Map Book index screen, opened by right-clicking the book.
 - Paginated Map Book index with selectable map rows (6 per page), selected-map scale, waypoint count, up to three waypoint coordinate entries, rename input, and remove-from-book action.
+- Live filled-map preview rendered with Minecraft's map renderer when the map data is available in the current client world.
+- Server-validated map import from the hand opposite the Map Book; the source map is not consumed and the player receives a result message.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
 ## Still in development
-- Selecting a map and rendering its actual map preview.
-- Actual filled-map preview in the Map Book screen.
-- Converting real Minecraft filled-map stacks into stored map entries.
+- Full multiplayer editing synchronization for every Map Book action beyond the implemented server-validated map import.
 - Cartography Table upgrade interaction and ingredient consumption.
-- Live-client verification of screen layout and tier-specific item appearance.
+- Live-client verification of screen layout, map preview, and tier-specific item appearance.
 - Registered Map Pin item with a basic iron-ingot crafting recipe (its current icon is a temporary vanilla placeholder).
 - Map Pin waypoint placement, custom 32×32 icon, dye colors, and waypoint sharing.
 - Inventory sorting, bundle improvements, and decorative map blocks.
@@ -41,4 +41,4 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 ## Build and release status
 GitHub Actions runs gradle clean build on pushes and pull requests. A successful CI build confirms compilation and automated tests; it does not by itself confirm that every feature works in a live Minecraft client.
 
-The project is not yet a complete playable feature release. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
+The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. Inventory sorting, bundle improvements, decorative map blocks, complete waypoint gameplay, advancements, and Cartography Table upgrades remain outside the current playable scope. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
