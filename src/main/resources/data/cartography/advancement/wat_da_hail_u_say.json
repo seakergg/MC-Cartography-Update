@@ -1,0 +1,44 @@
+{
+  "parent": "cartography:diamond_atlas",
+  "display": {
+    "icon": {
+      "id": "cartography:map_book",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "netherite"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.cartography.wat_da_hail_u_say.title"
+    },
+    "description": {
+      "translate": "advancement.cartography.wat_da_hail_u_say.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "upgrade_to_netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cartography:map_book",
+            "components": {
+              "minecraft:custom_model_data": {
+                "strings": [
+                  "netherite"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
