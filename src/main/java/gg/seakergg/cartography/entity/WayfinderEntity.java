@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -24,10 +25,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/**
- * A quiet, map-loving woodland animal. It trades a little cartographic ink
- * for paper, but only after a short recovery period.
- */
+/** A quiet, map-loving woodland animal native to the SeakR Verdant Grove. */
 public final class WayfinderEntity extends Animal {
     private static final String TRADE_COOLDOWN_KEY = "TrailTradeCooldown";
     private static final int TRADE_COOLDOWN_TICKS = 20 * 60 * 5;
@@ -47,7 +45,8 @@ public final class WayfinderEntity extends Animal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new TemptGoal(this, 1.1, Ingredient.of(Items.PAPER, Items.FILLED_MAP, MapBookItems.MAP_BOOK), false));
+        this.goalSelector.addGoal(1, new TemptGoal(this, 1.1,
+                Ingredient.of(Items.PAPER, Items.FILLED_MAP, MapBookItems.MAP_BOOK), false));
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.85));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -67,7 +66,6 @@ public final class WayfinderEntity extends Animal {
         if (!held.is(Items.PAPER)) {
             return super.mobInteract(player, hand);
         }
-
         if (this.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
@@ -78,10 +76,16 @@ public final class WayfinderEntity extends Animal {
         if (!player.getAbilities().instabuild) {
             held.shrink(1);
         }
-        ItemStack ink = new ItemStack(Items.GLOW_INK_SAC);
-        if (!player.getInventory().add(ink)) {
-            player.drop(ink, false);
+
+        // Each trade creates a filled map centred on a different nearby region.
+        int mapX = player.blockPosition().getX() + this.random.nextInt(1025) - 512;
+        int mapZ = player.blockPosition().getZ() + this.random.nextInt(1025) - 512;
+        ItemStack map = MapItem.create((ServerLevel) this.level(), mapX, mapZ,
+                (byte) 2, false, false);
+        if (!player.getInventory().add(map)) {
+            player.drop(map, false);
         }
+
         this.tradeCooldown = TRADE_COOLDOWN_TICKS;
         this.level().broadcastEntityEvent(this, (byte) 18);
         return InteractionResult.SUCCESS;
