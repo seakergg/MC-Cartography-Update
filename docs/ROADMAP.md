@@ -71,7 +71,7 @@
 - [ ] Add clearer bundle item extraction/selection controls without changing vanilla capacity.
 - [x] Register a craftable Map Stand with custom 3D model, outline/collision shape, item definition, loot table, and English name.
 - [x] Register a craftable Map Shelf with custom 3D model, outline/collision shape, item definition, loot table, and English name.
-- [ ] Implement Map Frame as an actual map-holding display with persistence and interaction.
+- [x] Add a craftable Map Frame item that places a vanilla Item Frame entity, preserving vanilla filled-map display, rotation, and persistence.
 - [ ] Exploration statistics and multiplayer sharing rules.
 
 ## Release gate
