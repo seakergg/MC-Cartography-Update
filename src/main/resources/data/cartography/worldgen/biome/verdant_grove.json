@@ -1,0 +1,46 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.78,
+  "downfall": 0.94,
+  "effects": {
+    "fog_color": 2642245,
+    "sky_color": 7054310,
+    "water_color": 2715067,
+    "water_fog_color": 1585534,
+    "grass_color": 2845838,
+    "foliage_color": 2319220,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "creature": [
+      { "type": "cartography:wayfinder", "weight": 18, "minCount": 1, "maxCount": 2 }
+    ],
+    "monster": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": []
+  },
+  "spawn_costs": {},
+  "carvers": ["minecraft:cave", "minecraft:cave_extra_underground"],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    ["minecraft:trees_birch_and_oak"],
+    ["minecraft:patch_grass_forest", "cartography:verdant_moss_patch", "cartography:verdant_blossom_patch"],
+    [],
+    [],
+    []
+  ]
+}
