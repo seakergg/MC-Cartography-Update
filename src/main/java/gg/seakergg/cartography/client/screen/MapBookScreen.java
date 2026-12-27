@@ -73,16 +73,16 @@ public final class MapBookScreen extends Screen {
         graphics.outline(left, top, PANEL_WIDTH, this.height - 58 - top, 0xFF777D83);
         graphics.centeredText(this.font, Component.translatable("gui.cartography.map_book.title"),
                 this.width / 2, top + 12, 0xFFFFFFFF);
-        graphics.centeredText(Component.literal(tier.name() + "  •  " + contents.maps().size()
+        graphics.centeredText(this.font, Component.literal(tier.modelKey().toUpperCase() + "  •  " + contents.maps().size()
                         + " / " + (tier.isUnlimited() ? "∞" : tier.capacity()) + " maps"),
-                this.font, this.width / 2, top + 28, 0xFFD6C7A1);
+                this.width / 2, top + 28, 0xFFD6C7A1);
 
         List<MapBookContents.MapEntry> maps = contents.maps();
         int start = this.page * PAGE_SIZE;
         int end = Math.min(maps.size(), start + PAGE_SIZE);
         if (maps.isEmpty()) {
-            graphics.centeredText(Component.translatable("gui.cartography.map_book.empty"),
-                    this.font, this.width / 2, top + 76, 0xFFB8C0C8);
+            graphics.centeredText(this.font, Component.translatable("gui.cartography.map_book.empty"),
+                    this.width / 2, top + 76, 0xFFB8C0C8);
         } else {
             for (int index = start; index < end; index++) {
                 MapBookContents.MapEntry entry = maps.get(index);
@@ -99,8 +99,8 @@ public final class MapBookScreen extends Screen {
         }
 
         int pageCount = Math.max(1, (maps.size() + PAGE_SIZE - 1) / PAGE_SIZE);
-        graphics.centeredText(Component.literal((this.page + 1) + " / " + pageCount),
-                this.font, this.width / 2, this.height - 48, 0xFFB8C0C8);
+        graphics.centeredText(this.font, Component.literal((this.page + 1) + " / " + pageCount),
+                this.width / 2, this.height - 48, 0xFFB8C0C8);
     }
 
     @Override
