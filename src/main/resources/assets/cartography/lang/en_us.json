@@ -10,5 +10,8 @@
   "gui.cartography.map_book.rename_hint": "Map name",
   "gui.cartography.map_book.add_other_hand": "Add other-hand map",
   "gui.cartography.map_book.preview_unavailable": "Map preview unavailable",
-  "gui.cartography.map_book.preview_empty": "Select a map"
+  "gui.cartography.map_book.preview_empty": "Select a map",
+  "message.cartography.map_book.imported": "Map added to your Map Book.",
+  "message.cartography.map_book.import_failed": "Could not add this map. It may already be stored or invalid.",
+  "message.cartography.map_book.full": "Your Map Book is full. Upgrade it to store more maps."
 }
