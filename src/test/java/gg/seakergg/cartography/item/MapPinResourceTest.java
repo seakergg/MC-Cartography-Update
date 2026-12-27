@@ -19,6 +19,15 @@ class MapPinResourceTest {
     }
 
     @Test
+    void dyeRecipePreservesTheMapPinAndAcceptsVanillaDyes() throws IOException {
+        String recipe = readResource("/data/cartography/recipe/map_pin_dye.json");
+        assertTrue(recipe.contains("\"minecraft:crafting_dye\""));
+        assertTrue(recipe.contains("\"#minecraft:dyes\""));
+        assertTrue(recipe.contains("\"target\": \"cartography:map_pin\""));
+        assertTrue(recipe.contains("\"id\": \"cartography:map_pin\""));
+    }
+
+    @Test
     void itemDefinitionPointsToTheRegisteredMapPinModel() throws IOException {
         String definition = readResource("/assets/cartography/items/map_pin.json");
         String model = readResource("/assets/cartography/models/item/map_pin.json");
@@ -43,6 +52,9 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"message.cartography.map_book.full\""));
         assertTrue(language.contains("\"message.cartography.map_book.upgraded\""));
         assertTrue(language.contains("\"message.cartography.map_book.upgrade_failed\""));
+        assertTrue(language.contains("\"message.cartography.map_pin.no_maps\""));
+        assertTrue(language.contains("\"message.cartography.map_pin.placed\""));
+        assertTrue(language.contains("\"message.cartography.map_pin.duplicate\""));
     }
 
     @Test
