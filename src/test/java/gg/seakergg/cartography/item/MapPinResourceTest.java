@@ -159,6 +159,33 @@ class MapPinResourceTest {
     }
 
     @Test
+    void mapRoomBlocksUseNonCubeModelsAndCustomCollisionShapes() throws IOException {
+        String standModel = readResource("/assets/cartography/models/block/map_stand.json");
+        String shelfModel = readResource("/assets/cartography/models/block/map_shelf.json");
+        String standClass = readResourceFromSource("/gg/seakergg/cartography/block/MapStandBlock.java");
+        String shelfClass = readResourceFromSource("/gg/seakergg/cartography/block/MapShelfBlock.java");
+        assertTrue(standModel.contains("\"elements\""));
+        assertTrue(shelfModel.contains("\"elements\""));
+        assertTrue(standClass.contains("getCollisionShape"));
+        assertTrue(shelfClass.contains("getCollisionShape"));
+    }
+
+    @Test
+    void waypointDestinationPickerHasTranslations() throws IOException {
+        String language = readResource("/assets/cartography/lang/en_us.json");
+        assertTrue(language.contains("\"gui.cartography.waypoint_selector.title\""));
+        assertTrue(language.contains("\"gui.cartography.waypoint_selector.hint\""));
+        assertTrue(language.contains("\"gui.cartography.waypoint_selector.confirm\""));
+    }
+
+    private static String readResourceFromSource(String path) throws IOException {
+        try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(path)) {
+            assertNotNull(stream, "Missing source resource: " + path);
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    @Test
     void customMapPinTextureIsA32By32Png() throws IOException {
         try (InputStream stream = MapPinResourceTest.class.getResourceAsStream(
                 "/assets/cartography/textures/item/map_pin.png")) {
