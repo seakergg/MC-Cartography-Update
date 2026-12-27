@@ -26,10 +26,11 @@
 
 ## Milestone 3 — Cartography Table upgrades
 - [x] Implement sequential tier validation in the domain model.
-- [ ] Implement the actual Cartography Table interaction.
-- [ ] Implement preview and confirmation UI.
-- [ ] Consume the upgrade ingredient only after successful validation.
-- [ ] Add in-game tests for invalid materials, order, and data preservation.
+- [x] Implement the Cartography Table interaction using the held Map Book and the next required tier material.
+- [ ] Implement a dedicated preview and confirmation UI.
+- [x] Consume exactly one upgrade ingredient only after successful server-side validation.
+- [x] Add automated domain tests for invalid materials, tier order, and data preservation.
+- [ ] Verify the full Cartography Table flow in a live Minecraft client.
 
 ## Milestone 4 — visuals and player UI
 - [x] Produce six 32×32 PNG tier texture assets.
@@ -46,8 +47,11 @@
 - [x] Add the initial Map Pin recipe and English language entry.
 - [ ] Add the remaining Map Book recipes and all advancements.
 - [x] Add a vanilla filled-map metadata adapter using its world MapId and scale.
-- [x] Add an in-screen action to import the map from the other hand without consuming it.\n- [x] Validate the held Map Book and other-hand map on the server before storing.
-- [x] Render actual filled-map previews using Minecraft's map render state.\n- [x] Route map imports through a server-validated Fabric payload.\n- [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
+- [x] Add an in-screen action to import the map from the other hand without consuming it.
+- [x] Validate the held Map Book and other-hand map on the server before storing.
+- [x] Render actual filled-map previews using Minecraft's map render state.
+- [x] Route map imports through a server-validated Fabric payload.
+- [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
 
 ## Milestone 5 — wider update features
 - [x] Register the initial Map Pin item and iron-ingot recipe.
