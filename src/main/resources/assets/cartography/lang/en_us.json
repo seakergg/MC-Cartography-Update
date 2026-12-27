@@ -15,5 +15,8 @@
   "message.cartography.map_book.import_failed": "Could not add this map. It may already be stored or invalid.",
   "message.cartography.map_book.full": "Your Map Book is full. Upgrade it to store more maps.",
   "message.cartography.map_book.upgraded": "Map Book upgraded to %1$s.",
-  "message.cartography.map_book.upgrade_failed": "The Map Book could not be upgraded."
+  "message.cartography.map_book.upgrade_failed": "The Map Book could not be upgraded.",
+  "message.cartography.map_pin.no_maps": "Add a filled map to your Map Book before placing a waypoint.",
+  "message.cartography.map_pin.placed": "Waypoint added: %1$s",
+  "message.cartography.map_pin.duplicate": "This Map Book already has a waypoint named %1$s."
 }
