@@ -4,11 +4,22 @@
   "version": "${version}",
   "name": "The Cartography Update",
   "description": "A vanilla-inspired exploration and map organization update.",
-  "authors": ["Seaker"],
-  "contact": { "sources": "https://github.com/seakergg/MC-Cartography-Update" },
+  "authors": [
+    "Seaker"
+  ],
+  "contact": {
+    "sources": "https://github.com/seakergg/MC-Cartography-Update"
+  },
   "license": "MIT",
   "environment": "*",
-  "entrypoints": { "main": ["gg.seakergg.cartography.CartographyMod"] },
+  "entrypoints": {
+    "main": [
+      "gg.seakergg.cartography.CartographyMod"
+    ],
+    "client": [
+      "gg.seakergg.cartography.client.CartographyClient"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.19.3",
     "minecraft": "26.3",
