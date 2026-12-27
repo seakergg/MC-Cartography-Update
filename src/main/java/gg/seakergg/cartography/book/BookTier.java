@@ -1,5 +1,6 @@
 package gg.seakergg.cartography.book;
 
+import java.util.Locale;
 import java.util.Optional;
 
 /** Ordered Map Book progression. Capacity -1 means no configured gameplay cap. */
@@ -24,6 +25,8 @@ public enum BookTier {
     public int capacity() { return capacity; }
     public String upgradeIngredient() { return upgradeIngredient; }
     public String advancementName() { return advancementName; }
+    /** Stable lower-case key shared by the item model selector and tier texture files. */
+    public String modelKey() { return name().toLowerCase(Locale.ROOT); }
     public boolean isUnlimited() { return capacity < 0; }
 
     public boolean canHold(int entryCount) {
