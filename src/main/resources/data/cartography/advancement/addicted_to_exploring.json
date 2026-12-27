@@ -1,0 +1,44 @@
+{
+  "parent": "cartography:master_cartographer",
+  "display": {
+    "icon": {
+      "id": "cartography:map_book",
+      "components": {
+        "minecraft:custom_model_data": {
+          "strings": [
+            "gold"
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.cartography.addicted_to_exploring.title"
+    },
+    "description": {
+      "translate": "advancement.cartography.addicted_to_exploring.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "upgrade_to_gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cartography:map_book",
+            "components": {
+              "minecraft:custom_model_data": {
+                "strings": [
+                  "gold"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
