@@ -69,6 +69,8 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"gui.cartography.map_book.import_map\""));
         assertTrue(language.contains("\"message.cartography.inventory.sorted_main\""));
         assertTrue(language.contains("\"message.cartography.inventory.sorted_hotbar\""));
+        assertTrue(language.contains("\"tooltip.cartography.bundle.contents\""));
+        assertTrue(language.contains("\"tooltip.cartography.bundle.more\""));
     }
 
     @Test
