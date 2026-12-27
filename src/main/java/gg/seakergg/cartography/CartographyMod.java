@@ -4,6 +4,9 @@ import gg.seakergg.cartography.component.MapBookComponents;
 import gg.seakergg.cartography.block.VerdantGroveBlocks;
 import gg.seakergg.cartography.worldgen.VerdantGroveRegion;
 import terrablender.api.Regions;
+import terrablender.api.MaterialRuleManager;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.material.MaterialRules;
 import terrablender.api.TerraBlenderApi;
 import gg.seakergg.cartography.entity.CartographyEntities;
 import gg.seakergg.cartography.item.MapBookItems;
@@ -32,6 +35,19 @@ public final class CartographyMod implements ModInitializer, TerraBlenderApi {
     @Override
     public void onTerraBlenderInitialized() {
         Regions.register(new VerdantGroveRegion());
-        LOGGER.info("Registered the SeakR Verdant Grove biome region.");
+        // A randomized vertical gradient creates a broad, irregular Stone -> Verdant Stone seam.
+        // The lower bound keeps the vanilla bedrock floor intact.
+        MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.OVERWORLD, MOD_ID,
+                registries -> MaterialRules.ifTrue(
+                        MaterialRules.yBlockCheck(VerticalAnchor.aboveBottom(5), 0),
+                        MaterialRules.ifTrue(
+                                MaterialRules.verticalGradient(
+                                        "cartography:verdant_stone_transition",
+                                        VerticalAnchor.absolute(18),
+                                        VerticalAnchor.absolute(42)),
+                                MaterialRules.state(VerdantGroveBlocks.VERDANT_STONE.defaultBlockState())
+                        )
+                ));
+        LOGGER.info("Registered the SeakR Verdant Grove biome region and its blended stone strata.");
     }
 }
