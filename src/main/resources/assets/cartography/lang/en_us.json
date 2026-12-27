@@ -13,5 +13,7 @@
   "gui.cartography.map_book.preview_empty": "Select a map",
   "message.cartography.map_book.imported": "Map added to your Map Book.",
   "message.cartography.map_book.import_failed": "Could not add this map. It may already be stored or invalid.",
-  "message.cartography.map_book.full": "Your Map Book is full. Upgrade it to store more maps."
+  "message.cartography.map_book.full": "Your Map Book is full. Upgrade it to store more maps.",
+  "message.cartography.map_book.upgraded": "Map Book upgraded to %1$s.",
+  "message.cartography.map_book.upgrade_failed": "The Map Book could not be upgraded."
 }
