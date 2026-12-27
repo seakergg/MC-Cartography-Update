@@ -45,7 +45,10 @@
 - [x] Render the selected vanilla filled map in the Map Book preview pane.
 - [ ] Verify the final textures and screen layout in a live Minecraft client.
 - [x] Add the initial Map Pin recipe and English language entry.
-- [ ] Add the remaining Map Book recipes and all advancements.
+- [x] Add a survival crafting recipe for the base Map Book.
+- [x] Add the six-tier advancement chain, including the hidden Netherite achievement.
+- [x] Add the Map Pin acquisition advancement.
+- [ ] Add event-backed advancements for waypoint placement and inventory sorting.
 - [x] Add a vanilla filled-map metadata adapter using its world MapId and scale.
 - [x] Add an in-screen action to import the map from the other hand without consuming it.
 - [x] Validate the held Map Book and other-hand map on the server before storing.
