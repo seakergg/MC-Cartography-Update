@@ -36,6 +36,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Wayfinders can now breed with Sweet Berries; the breeding AI and juvenile parent-following behavior are both registered.
 - The Wayfinder model now includes an animated leaf-tipped tail, gentle idle movement, and a subtle body bob while walking.
 - Glow Blossom patches now use 40 placement attempts across a wider 8-block spread, with five patch origins per chunk attempt, adding more varied cyan-green accents through the grove floor.
+- Added a separate vanilla Fern undergrowth feature with its own configured and placed feature, giving the grove a second ground-level plant silhouette.
 - The Wayfinder now has a dedicated 64×64 SeakR woodland texture with separated model UV regions, a dark facial mask, luminous eyes, leaf crest, and tail markings.
 - All custom block and Wayfinder textures explicitly disable blur and texture clamping through `.png.mcmeta` metadata; pixel-art assets must be authored at native resolution and enlarged only with nearest-neighbor sampling (never bilinear/bicubic scaling or blur filters).
 - One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
