@@ -36,5 +36,7 @@
   "advancement.cartography.wat_da_hail_u_say.title": "Wat da hail u say?",
   "advancement.cartography.wat_da_hail_u_say.description": "Reach the hidden Netherite Map Book tier.",
   "advancement.cartography.mark_my_words.title": "Mark My Words",
-  "advancement.cartography.mark_my_words.description": "Obtain a Map Pin and mark a place worth remembering."
+  "advancement.cartography.mark_my_words.description": "Obtain a Map Pin and mark a place worth remembering.",
+  "tooltip.cartography.bundle.contents": "Contents (%1$s stacks):",
+  "tooltip.cartography.bundle.more": "…and %1$s more"
 }
