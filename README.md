@@ -31,6 +31,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Server-authoritative inventory sorting with component-safe stack merging and separate main-inventory/hotbar controls.
 - Seven data-driven advancements: the full six-tier Map Book progression (including the hidden Netherite tier) and Map Pin acquisition.
 - Craftable Map Stand and Map Shelf with custom 3D geometry, matching outline/collision shapes, block/item models, loot tables, and self-drop behavior.
+- Craftable Map Frame item that places a vanilla Item Frame, so filled maps display with native map rendering, rotation, and save behavior.
 - Expanded readable Bundle contents tooltip listing up to six stored stacks while retaining the vanilla visual preview and capacity bar.
 - English labels and automated metadata/resource checks for the client entrypoint.
 
@@ -41,10 +42,10 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Registered Map Pin item with a custom 32×32 pixel-art icon and an iron-ingot crafting recipe.
 - Reusable Map Pin waypoint placement: hold a Map Book in the other hand, use the pin, select the exact destination map in the picker, and confirm. The server validates the selected entry and records the player's current position. An anvil custom name becomes the waypoint name, and the pin's dye color is preserved.
 - Multiplayer waypoint sharing and synchronization.
-- Clearer bundle extraction/selection controls and a functional Map Frame.
+- Clearer bundle extraction/selection controls beyond the retained vanilla Bundle interactions.
 - Event-backed advancements for waypoint placement and inventory sorting, plus multiplayer behavior.
 
 ## Build and release status
 GitHub Actions runs gradle clean build on pushes and pull requests. A successful CI build confirms compilation and automated tests; it does not by itself confirm that every feature works in a live Minecraft client.
 
-The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. An interactive Map Frame, cross-player waypoint sharing, live-client verification, and release packaging remain outside the current verified scope. The vanilla Bundle's normal extraction/selection behavior is retained; the mod adds a readable contents tooltip without changing its capacity. The tier advancement chain and base Map Book recipe are now included. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
+The Map Book foundation is buildable, but the full Cartography Update concept is not yet feature-complete. Cross-player waypoint sharing, live-client verification, and release packaging remain outside the current verified scope. The Map Frame deliberately delegates map rendering and rotation to Minecraft's vanilla Item Frame entity instead of duplicating that system. The vanilla Bundle's normal extraction/selection behavior is retained; the mod adds a readable contents tooltip without changing its capacity. The tier advancement chain and base Map Book recipe are now included. See the roadmap (docs/ROADMAP.md) and Map Book specification (docs/MAP_BOOK_SPEC.md) for scope and progress.
