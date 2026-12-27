@@ -5,7 +5,6 @@ import gg.seakergg.cartography.client.entity.WayfinderModel;
 import gg.seakergg.cartography.client.entity.WayfinderRenderer;
 import gg.seakergg.cartography.entity.CartographyEntities;
 import gg.seakergg.cartography.item.MapBookItem;
-import gg.seakergg.cartography.network.ImportMapPayload;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.fabricmc.api.ClientModInitializer;
@@ -19,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 public final class CartographyClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityModelLayerRegistry.registerModelLayer(WayfinderModel.LAYER, WayfinderModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(WayfinderModel.LAYER, WayfinderModel::createBodyLayer);
         EntityRenderers.register(CartographyEntities.WAYFINDER, WayfinderRenderer::new);
         UseItemCallback.EVENT.register((player, level, hand) -> {
             ItemStack held = player.getItemInHand(hand);
