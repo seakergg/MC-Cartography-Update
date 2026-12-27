@@ -7,7 +7,7 @@
       "state": { "Name": "minecraft:dirt" }
     },
     "foliage_provider": {
-      "type": "minecraft:blob_foliage_provider",
+      "type": "minecraft:blob_foliage",
       "radius": 2,
       "offset": 0,
       "trunk_height": 0,
