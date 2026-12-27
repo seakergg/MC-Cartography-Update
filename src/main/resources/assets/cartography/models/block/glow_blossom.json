@@ -1,1 +1,1 @@
-{"parent":"minecraft:block/cross","textures":{"cross":"cartography:block/glow_blossom"}}
+{"parent":"minecraft:block/cross","render_type":"minecraft:cutout","textures":{"cross":"cartography:block/glow_blossom"}}
