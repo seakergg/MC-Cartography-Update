@@ -1,4 +1,6 @@
 {
   "item.cartography.map_book": "Map Book",
-  "item.cartography.map_pin": "Map Pin"
+  "item.cartography.map_pin": "Map Pin",
+  "gui.cartography.map_book.title": "ATLAS",
+  "gui.cartography.map_book.empty": "No maps stored yet."
 }
