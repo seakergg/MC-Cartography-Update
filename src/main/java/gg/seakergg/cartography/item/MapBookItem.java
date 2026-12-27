@@ -7,6 +7,10 @@ import gg.seakergg.cartography.book.MapBookContents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.maps.MapId;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.item.component.CustomModelData;
 
 import java.io.IOException;
@@ -51,6 +55,27 @@ public final class MapBookItem extends Item {
 
     public static BookTier getTier(ItemStack stack) {
         return getContents(stack).tier();
+    }
+
+    /**
+     * Stores a real vanilla filled map by its world MapId. The original map item is never
+     * modified or consumed; its saved-data metadata is copied into the book entry.
+     */
+    public static void addFilledMap(ItemStack book, ItemStack filledMap, Level level) {
+        requireMapBook(book);
+        if (filledMap == null || filledMap.isEmpty() || level == null) {
+            throw new IllegalArgumentException("A filled map and world are required");
+        }
+        MapId mapId = filledMap.get(DataComponents.MAP_ID);
+        MapItemSavedData mapData = MapItem.getSavedData(filledMap, level);
+        if (mapId == null || mapData == null) {
+            throw new IllegalArgumentException("The item is not a valid filled map in this world");
+        }
+
+        String stableId = "minecraft:map/" + mapId.id();
+        MapBookContents.MapEntry entry = new MapBookContents.MapEntry(
+                stableId, "", mapData.scale, List.of());
+        addMap(book, entry);
     }
 
     public static void addMap(ItemStack stack, MapBookContents.MapEntry map) {
