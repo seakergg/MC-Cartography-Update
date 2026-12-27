@@ -35,7 +35,7 @@ class MapPinResourceTest {
         assertTrue(language.contains("\"gui.cartography.map_book.remove\""));
         assertTrue(language.contains("\"gui.cartography.map_book.rename\""));
         assertTrue(language.contains("\"gui.cartography.map_book.rename_hint\""));
-        assertTrue(language.contains("\\\"gui.cartography.map_book.add_offhand\\\""));
+        assertTrue(language.contains("\"gui.cartography.map_book.add_offhand\""));
     }
 
     @Test
