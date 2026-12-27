@@ -11,12 +11,13 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-/** Read-only first version of the Map Book index screen. */
+/** Selectable, paginated Map Book index with a compact map and waypoint detail pane. */
 public final class MapBookScreen extends Screen {
-    private static final int PAGE_SIZE = 12;
+    private static final int PAGE_SIZE = 6;
     private static final int PANEL_WIDTH = 300;
     private final ItemStack bookStack;
     private int page;
+    private String selectedMapId;
 
     public MapBookScreen(ItemStack bookStack) {
         super(Component.translatable("item.cartography.map_book"));
@@ -29,13 +30,31 @@ public final class MapBookScreen extends Screen {
     @Override
     protected void init() {
         int left = (this.width - PANEL_WIDTH) / 2;
+        int top = Math.max(24, (this.height - 260) / 2);
+        MapBookContents contents = MapBookItem.getContents(this.bookStack);
+        List<MapBookContents.MapEntry> maps = contents.maps();
+        int pageCount = Math.max(1, (maps.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        this.page = Math.max(0, Math.min(pageCount - 1, this.page));
+
         this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.done"),
                 button -> this.onClose()
         ).bounds(this.width / 2 - 100, this.height - 32, 200, 20).build());
 
-        MapBookContents contents = MapBookItem.getContents(this.bookStack);
-        int pageCount = Math.max(1, (contents.maps().size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        int start = this.page * PAGE_SIZE;
+        int end = Math.min(maps.size(), start + PAGE_SIZE);
+        for (int index = start; index < end; index++) {
+            MapBookContents.MapEntry entry = maps.get(index);
+            String mapId = entry.mapId();
+            String label = entry.displayName().isBlank()
+                    ? "Map " + entry.mapId()
+                    : entry.displayName();
+            this.addRenderableWidget(Button.builder(
+                    Component.literal((mapId.equals(this.selectedMapId) ? "› " : "") + label),
+                    button -> this.selectMap(mapId)
+            ).bounds(left + 12, top + 48 + (index - start) * 20, PANEL_WIDTH - 24, 18).build());
+        }
+
         if (this.page > 0) {
             this.addRenderableWidget(Button.builder(
                     Component.literal("<"),
@@ -50,10 +69,19 @@ public final class MapBookScreen extends Screen {
         }
     }
 
+    private void selectMap(String mapId) {
+        this.selectedMapId = mapId;
+        this.rebuildWidgets();
+    }
+
     private void changePage(int delta) {
         MapBookContents contents = MapBookItem.getContents(this.bookStack);
         int pageCount = Math.max(1, (contents.maps().size() + PAGE_SIZE - 1) / PAGE_SIZE);
         this.page = Math.max(0, Math.min(pageCount - 1, this.page + delta));
+        this.rebuildWidgets();
+    }
+
+    private void rebuildWidgets() {
         this.clearWidgets();
         this.init();
     }
@@ -68,39 +96,57 @@ public final class MapBookScreen extends Screen {
         int left = (this.width - PANEL_WIDTH) / 2;
         int top = Math.max(24, (this.height - 260) / 2);
         int right = left + PANEL_WIDTH;
+        int footerTop = this.height - 58;
+        int panelHeight = Math.max(120, footerTop - top);
 
-        graphics.fill(left, top, right, this.height - 58, 0xE820252B);
-        graphics.outline(left, top, PANEL_WIDTH, this.height - 58 - top, 0xFF777D83);
+        graphics.fill(left, top, right, footerTop, 0xE820252B);
+        graphics.outline(left, top, PANEL_WIDTH, panelHeight, 0xFF777D83);
         graphics.centeredText(this.font, Component.translatable("gui.cartography.map_book.title"),
                 this.width / 2, top + 12, 0xFFFFFFFF);
-        graphics.centeredText(this.font, Component.literal(tier.modelKey().toUpperCase() + "  •  " + contents.maps().size()
-                        + " / " + (tier.isUnlimited() ? "∞" : tier.capacity()) + " maps"),
+        graphics.centeredText(this.font, Component.literal(tier.modelKey().toUpperCase() + "  •  "
+                        + contents.maps().size() + " / "
+                        + (tier.isUnlimited() ? "∞" : tier.capacity()) + " maps"),
                 this.width / 2, top + 28, 0xFFD6C7A1);
 
         List<MapBookContents.MapEntry> maps = contents.maps();
-        int start = this.page * PAGE_SIZE;
-        int end = Math.min(maps.size(), start + PAGE_SIZE);
+        int pageCount = Math.max(1, (maps.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         if (maps.isEmpty()) {
             graphics.centeredText(this.font, Component.translatable("gui.cartography.map_book.empty"),
                     this.width / 2, top + 76, 0xFFB8C0C8);
-        } else {
-            for (int index = start; index < end; index++) {
-                MapBookContents.MapEntry entry = maps.get(index);
-                int row = index - start;
-                int y = top + 52 + row * 14;
-                String name = entry.displayName().isBlank()
-                        ? "Map " + entry.mapId()
-                        : entry.displayName();
-                graphics.text(this.font, Component.literal(name), left + 14, y, 0xFFFFFFFF);
-                String details = "Scale " + entry.scale() + "  •  " + entry.waypoints().size() + " waypoints";
-                graphics.text(this.font, Component.literal(details), right - 14 - this.font.width(details),
-                        y, 0xFFADB6BF);
-            }
         }
 
-        int pageCount = Math.max(1, (maps.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        int detailTop = top + 52 + PAGE_SIZE * 20 + 8;
+        MapBookContents.MapEntry selected = selectedMap(contents);
+        if (selected != null) {
+            String name = selected.displayName().isBlank()
+                    ? "Map " + selected.mapId()
+                    : selected.displayName();
+            graphics.text(this.font, Component.literal(name), left + 14, detailTop, 0xFFFFFFFF);
+            graphics.text(this.font, Component.translatable("gui.cartography.map_book.map_details",
+                            selected.scale(), selected.waypoints().size()),
+                    left + 14, detailTop + 14, 0xFFD6C7A1);
+
+            int availableWaypointRows = Math.max(0,
+                    Math.min(3, (footerTop - (detailTop + 24)) / 14));
+            for (int index = 0; index < Math.min(availableWaypointRows, selected.waypoints().size()); index++) {
+                MapBookContents.Waypoint waypoint = selected.waypoints().get(index);
+                String waypointLabel = "• " + waypoint.name() + "  "
+                        + waypoint.x() + ", " + waypoint.y() + ", " + waypoint.z();
+                graphics.text(this.font, Component.literal(waypointLabel),
+                        left + 14, detailTop + 28 + index * 14, 0xFFADB6BF);
+            }
+        } else if (!maps.isEmpty()) {
+            graphics.text(this.font, Component.translatable("gui.cartography.map_book.select_hint"),
+                    left + 14, detailTop, 0xFFADB6BF);
+        }
+
         graphics.centeredText(this.font, Component.literal((this.page + 1) + " / " + pageCount),
                 this.width / 2, this.height - 48, 0xFFB8C0C8);
+    }
+
+    private MapBookContents.MapEntry selectedMap(MapBookContents contents) {
+        if (this.selectedMapId == null) return null;
+        return contents.find(this.selectedMapId).orElse(null);
     }
 
     @Override
