@@ -23,4 +23,10 @@ public final class MapStandBlock extends Block {
                                   CollisionContext context) {
         return SHAPE;
     }
+
+    @Override
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos,
+                                        CollisionContext context) {
+        return SHAPE;
+    }
 }
