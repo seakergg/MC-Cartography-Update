@@ -33,6 +33,10 @@ public final class VerdantGroveBlocks {
     public static final Block STRIPPED_VERDANT_WOOD = register("stripped_verdant_wood", RotatedPillarBlock::new);
     public static final Block VERDANT_PLANKS = register("verdant_planks",
             properties -> new Block(properties.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final Block VERDANT_STAIRS = register("verdant_stairs",
+            properties -> new StairBlock(VERDANT_PLANKS.defaultBlockState(), properties.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+    public static final Block VERDANT_SLAB = register("verdant_slab",
+            properties -> new SlabBlock(properties.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
 
     public static final Block VERDANT_LEAVES = register("verdant_leaves",
             properties -> new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties.strength(0.2F).sound(SoundType.GRASS).noOcclusion()));
@@ -60,6 +64,14 @@ public final class VerdantGroveBlocks {
             properties -> new Block(properties.strength(2.0F, 6.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
+    public static final Block POLISHED_VERDANT_STONE_STAIRS = register("polished_verdant_stone_stairs",
+            properties -> new StairBlock(POLISHED_VERDANT_STONE.defaultBlockState(), properties.strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block POLISHED_VERDANT_STONE_SLAB = register("polished_verdant_stone_slab",
+            properties -> new SlabBlock(properties.strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block VERDANT_STONE_BRICK_STAIRS = register("verdant_stone_brick_stairs",
+            properties -> new StairBlock(VERDANT_STONE_BRICKS.defaultBlockState(), properties.strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block VERDANT_STONE_BRICK_SLAB = register("verdant_stone_brick_slab",
+            properties -> new SlabBlock(properties.strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final Block VERDANT_STONE_STAIRS = register("verdant_stone_stairs",
             properties -> new StairBlock(VERDANT_STONE.defaultBlockState(), properties.strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final Block VERDANT_STONE_SLAB = register("verdant_stone_slab",
