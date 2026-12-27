@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "cartography:verdant_log"
+    }
+  ],
+  "result": {
+    "id": "cartography:verdant_planks",
+    "count": 4
+  }
+}
