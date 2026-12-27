@@ -34,5 +34,11 @@
   "block.cartography.mossy_verdant_stone_bricks": "Mossy Verdant Stone Bricks",
   "block.cartography.verdant_stone_stairs": "Verdant Stone Stairs",
   "block.cartography.verdant_stone_slab": "Verdant Stone Slab",
-  "block.cartography.verdant_stone_wall": "Verdant Stone Wall"
+  "block.cartography.verdant_stone_wall": "Verdant Stone Wall",
+  "block.cartography.verdant_stairs": "Verdant Planks Stairs",
+  "block.cartography.verdant_slab": "Verdant Planks Slab",
+  "block.cartography.polished_verdant_stone_stairs": "Polished Verdant Stone Stairs",
+  "block.cartography.polished_verdant_stone_slab": "Polished Verdant Stone Slab",
+  "block.cartography.verdant_stone_brick_stairs": "Verdant Stone Brick Stairs",
+  "block.cartography.verdant_stone_brick_slab": "Verdant Stone Brick Slab"
 }
