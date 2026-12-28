@@ -50,6 +50,8 @@ public final class WayfinderEntity extends Animal {
             new StructureMapTarget(StructureTags.ON_DESERT_PYRAMID_MAPS, MapDecorationTypes.DESERT_PYRAMID),
             new StructureMapTarget(StructureTags.ON_JUNGLE_PYRAMID_MAPS, MapDecorationTypes.JUNGLE_TEMPLE),
             new StructureMapTarget(StructureTags.ON_OCEAN_RUIN_WARM_MAPS, MapDecorationTypes.OCEAN_RUIN_WARM),
+            new StructureMapTarget(StructureTags.ON_OCEAN_MONUMENT_MAPS, MapDecorationTypes.OCEAN_MONUMENT),
+            new StructureMapTarget(StructureTags.ON_TREASURE_MAPS, MapDecorationTypes.RED_X),
             new StructureMapTarget(StructureTags.ON_WOODLAND_MANSION_MAPS, MapDecorationTypes.WOODLAND_MANSION)
     );
 
@@ -124,7 +126,7 @@ public final class WayfinderEntity extends Animal {
                     target.structureTag(), this.blockPosition(), 128, true);
             if (structurePos != null) {
                 ItemStack structureMap = MapItem.create(serverLevel,
-                        structurePos.getX(), structurePos.getZ(), (byte) 2, true, true);
+                        structurePos.getX(), structurePos.getZ(), (byte) (1 + this.random.nextInt(3)), true, true);
                 MapItemSavedData.addTargetDecoration(
                         structureMap, structurePos, "wayfinder_structure", target.decorationType());
                 return structureMap;
