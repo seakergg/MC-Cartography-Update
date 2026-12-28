@@ -118,13 +118,19 @@ public final class WayfinderEntity extends Animal {
     }
 
     private ItemStack createTradeMap(ServerLevel serverLevel) {
-        // Half of successful trades attempt to locate one randomly selected structure.
+        // Exactly half of successful trades roll for a structure map.
+        // Randomize the search start so structure types are not preferred in fixed list order.
         if (this.random.nextBoolean()) {
-            StructureMapTarget target = STRUCTURE_MAP_TARGETS.get(
-                    this.random.nextInt(STRUCTURE_MAP_TARGETS.size()));
-            BlockPos structurePos = serverLevel.findNearestMapStructure(
-                    target.structureTag(), this.blockPosition(), 128, true);
-            if (structurePos != null) {
+            int startIndex = this.random.nextInt(STRUCTURE_MAP_TARGETS.size());
+            for (int offset = 0; offset < STRUCTURE_MAP_TARGETS.size(); offset++) {
+                StructureMapTarget target = STRUCTURE_MAP_TARGETS.get(
+                        (startIndex + offset) % STRUCTURE_MAP_TARGETS.size());
+                BlockPos structurePos = serverLevel.findNearestMapStructure(
+                        target.structureTag(), this.blockPosition(), 128, true);
+                if (structurePos == null) {
+                    continue;
+                }
+
                 ItemStack structureMap = MapItem.create(serverLevel,
                         structurePos.getX(), structurePos.getZ(), (byte) (1 + this.random.nextInt(3)), true, true);
                 MapItemSavedData.addTargetDecoration(
@@ -133,7 +139,7 @@ public final class WayfinderEntity extends Animal {
             }
         }
 
-        // Ordinary rolls, or unsuccessful searches, retain the randomized-area map reward.
+        // Ordinary rolls, or worlds with no supported structure in range, retain the randomized-area map.
         int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
         int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
         byte mapScale = (byte) (1 + this.random.nextInt(3));
