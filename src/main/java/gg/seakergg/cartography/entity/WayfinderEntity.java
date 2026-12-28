@@ -2,6 +2,7 @@ package gg.seakergg.cartography.entity;
 
 import gg.seakergg.cartography.item.MapBookItems;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -76,6 +77,9 @@ public final class WayfinderEntity extends Animal {
             return InteractionResult.SUCCESS;
         }
         if (this.tradeCooldown > 0) {
+            player.displayClientMessage(Component.translatable(
+                    "message.cartography.wayfinder.trade_cooldown"
+            ), true);
             return InteractionResult.CONSUME;
         }
 
