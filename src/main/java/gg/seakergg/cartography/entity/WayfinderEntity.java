@@ -1,6 +1,15 @@
 package gg.seakergg.cartography.entity;
 
 import gg.seakergg.cartography.item.MapBookItems;
+import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.StructureTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.saveddata.maps.MapDecorationType;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,6 +42,18 @@ public final class WayfinderEntity extends Animal {
     private static final String TRADE_COOLDOWN_KEY = "TrailTradeCooldown";
     private static final int TRADE_COOLDOWN_TICKS = 20 * 60 * 5;
     private int tradeCooldown;
+
+    private static final List<StructureMapTarget> STRUCTURE_MAP_TARGETS = List.of(
+            new StructureMapTarget(StructureTags.ON_BURIED_TRIAL_CHAMBERS_MAPS, MapDecorationTypes.TRIAL_CHAMBERS),
+            new StructureMapTarget(StructureTags.ON_ANCIENT_CITY_MAPS, MapDecorationTypes.ANCIENT_CITY),
+            new StructureMapTarget(StructureTags.ON_MINESHAFT_MAPS, MapDecorationTypes.MINESHAFT),
+            new StructureMapTarget(StructureTags.ON_DESERT_PYRAMID_MAPS, MapDecorationTypes.DESERT_PYRAMID),
+            new StructureMapTarget(StructureTags.ON_JUNGLE_PYRAMID_MAPS, MapDecorationTypes.JUNGLE_TEMPLE),
+            new StructureMapTarget(StructureTags.ON_OCEAN_RUIN_WARM_MAPS, MapDecorationTypes.OCEAN_RUIN_WARM),
+            new StructureMapTarget(StructureTags.ON_WOODLAND_MANSION_MAPS, MapDecorationTypes.WOODLAND_MANSION)
+    );
+
+    private record StructureMapTarget(TagKey<Structure> structureTag, Holder<MapDecorationType> decorationType) {}
 
     public WayfinderEntity(EntityType<? extends Animal> type, Level level) {
         super(type, level);
@@ -83,12 +104,8 @@ public final class WayfinderEntity extends Animal {
             held.shrink(1);
         }
 
-        // Each trade creates a filled map centred on a different nearby region.
-        int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
-        int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
-        byte mapScale = (byte) (1 + this.random.nextInt(3));
-        ItemStack map = MapItem.create((ServerLevel) this.level(), mapX, mapZ,
-                mapScale, false, false);
+        ServerLevel serverLevel = (ServerLevel) this.level();
+        ItemStack map = this.createTradeMap(serverLevel);
         if (!player.getInventory().add(map)) {
             player.spawnAtLocation((ServerLevel) this.level(), map);
         }
@@ -96,6 +113,29 @@ public final class WayfinderEntity extends Animal {
         this.tradeCooldown = TRADE_COOLDOWN_TICKS;
         this.level().broadcastEntityEvent(this, (byte) 18);
         return InteractionResult.SUCCESS;
+    }
+
+    private ItemStack createTradeMap(ServerLevel serverLevel) {
+        // Half of successful trades attempt to locate one randomly selected structure.
+        if (this.random.nextBoolean()) {
+            StructureMapTarget target = STRUCTURE_MAP_TARGETS.get(
+                    this.random.nextInt(STRUCTURE_MAP_TARGETS.size()));
+            BlockPos structurePos = serverLevel.findNearestMapStructure(
+                    target.structureTag(), this.blockPosition(), 128, true);
+            if (structurePos != null) {
+                ItemStack structureMap = MapItem.create(serverLevel,
+                        structurePos.getX(), structurePos.getZ(), (byte) 2, true, true);
+                MapItemSavedData.addTargetDecoration(
+                        structureMap, structurePos, "wayfinder_structure", target.decorationType());
+                return structureMap;
+            }
+        }
+
+        // Ordinary rolls, or unsuccessful searches, retain the randomized-area map reward.
+        int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
+        int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
+        byte mapScale = (byte) (1 + this.random.nextInt(3));
+        return MapItem.create(serverLevel, mapX, mapZ, mapScale, false, false);
     }
 
     @Override
