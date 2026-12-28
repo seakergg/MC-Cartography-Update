@@ -39,8 +39,8 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
         this.backRightLeg = root.getChild("back_right_leg");
         this.crest = root.getChild("crest");
         this.tail = root.getChild("tail");
-        this.leftEar = root.getChild("left_ear");
-        this.rightEar = root.getChild("right_ear");
+        this.leftEar = this.head.getChild("left_ear");
+        this.rightEar = this.head.getChild("right_ear");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -52,18 +52,19 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
                 .texOffs(0, 20).addBox(-4.0F, -5.0F, -4.0F, 8.0F, 3.0F, 9.0F),
                 PartPose.offset(0.0F, 17.0F, 1.0F));
 
-        root.addOrReplaceChild("head", CubeListBuilder.create()
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(36, 16).addBox(-3.0F, -3.0F, -4.0F, 6.0F, 6.0F, 6.0F)
                 .texOffs(36, 30).addBox(-1.0F, 0.0F, -6.0F, 2.0F, 2.0F, 3.0F),
                 PartPose.offset(0.0F, 15.0F, -6.0F));
 
-        root.addOrReplaceChild("left_ear", CubeListBuilder.create()
+        // Ears follow the head naturally when the Wayfinder looks around.
+        head.addOrReplaceChild("left_ear", CubeListBuilder.create()
                 .texOffs(48, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(3.0F, 15.0F, -6.0F));
+                PartPose.offset(3.0F, 0.0F, 0.0F));
 
-        root.addOrReplaceChild("right_ear", CubeListBuilder.create()
+        head.addOrReplaceChild("right_ear", CubeListBuilder.create()
                 .texOffs(56, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(-3.0F, 15.0F, -6.0F));
+                PartPose.offset(-3.0F, 0.0F, 0.0F));
 
         root.addOrReplaceChild("crest", CubeListBuilder.create()
                 .texOffs(0, 34).addBox(-1.0F, -4.0F, -1.0F, 2.0F, 5.0F, 2.0F)
