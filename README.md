@@ -39,7 +39,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 - Added a separate vanilla Fern undergrowth feature with its own configured and placed feature, giving the grove a second ground-level plant silhouette.
 - The Wayfinder now has a dedicated 64×64 SeakR woodland texture with separated model UV regions, a dark facial mask, luminous eyes, leaf crest, and tail markings.
 - All custom block and Wayfinder textures explicitly disable blur and texture clamping through `.png.mcmeta` metadata; pixel-art assets must be authored at native resolution and enlarged only with nearest-neighbor sampling (never bilinear/bicubic scaling or blur filters).
-- One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown.
+- One paper now trades for a newly generated filled map centred on a randomized nearby region; each Wayfinder has a five-minute cooldown, with an action-bar message when approached before it is ready.
 - Added the uncommon SeakR Verdant Grove biome through TerraBlender's 26.3 biome-region API.
 - Added a Verdant wood family (log, wood, stripped log, stripped wood, planks, stairs, and slabs) and a Verdant stone masonry family (polished, chiseled, brick, cracked brick, mossy brick, multiple stair/slab variants, and a wall), alongside the original grove blocks.
 - Replaced all grove block textures with detailed 32×32 pixel art in the SeakR palette.
