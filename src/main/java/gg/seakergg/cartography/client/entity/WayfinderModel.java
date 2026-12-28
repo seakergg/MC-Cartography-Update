@@ -37,7 +37,7 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
         this.frontRightLeg = root.getChild("front_right_leg");
         this.backLeftLeg = root.getChild("back_left_leg");
         this.backRightLeg = root.getChild("back_right_leg");
-        this.crest = root.getChild("crest");
+        this.crest = this.head.getChild("crest");
         this.tail = root.getChild("tail");
         this.leftEar = this.head.getChild("left_ear");
         this.rightEar = this.head.getChild("right_ear");
@@ -57,7 +57,7 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
                 .texOffs(36, 30).addBox(-1.0F, 0.0F, -6.0F, 2.0F, 2.0F, 3.0F),
                 PartPose.offset(0.0F, 15.0F, -6.0F));
 
-        // Ears follow the head naturally when the Wayfinder looks around.
+        // Ears and leaf crest are children of the head, so they follow its gaze.
         head.addOrReplaceChild("left_ear", CubeListBuilder.create()
                 .texOffs(48, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.offset(3.0F, 0.0F, 0.0F));
@@ -66,10 +66,10 @@ public final class WayfinderModel extends EntityModel<LivingEntityRenderState> {
                 .texOffs(56, 30).addBox(-1.0F, -5.0F, -2.0F, 2.0F, 3.0F, 2.0F),
                 PartPose.offset(-3.0F, 0.0F, 0.0F));
 
-        root.addOrReplaceChild("crest", CubeListBuilder.create()
+        head.addOrReplaceChild("crest", CubeListBuilder.create()
                 .texOffs(0, 34).addBox(-1.0F, -4.0F, -1.0F, 2.0F, 5.0F, 2.0F)
                 .texOffs(8, 34).addBox(-3.0F, -3.0F, 0.0F, 6.0F, 2.0F, 1.0F),
-                PartPose.offset(0.0F, 11.0F, -6.0F));
+                PartPose.offset(0.0F, -4.0F, 0.0F));
 
         // A tapered-looking, leaf-tipped tail gives the silhouette a distinctive profile.
         root.addOrReplaceChild("tail", CubeListBuilder.create()
