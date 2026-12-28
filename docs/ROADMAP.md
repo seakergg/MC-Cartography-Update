@@ -55,7 +55,7 @@
 - [x] Validate the held Map Book and other-hand map on the server before storing.
 - [x] Render actual filled-map previews using Minecraft's map render state.
 - [x] Route map imports through a server-validated Fabric payload.
-- [ ] Verify the final textures, screen layout, and import flow in a live Minecraft client.
+- [ ] Verify the final textures, screen layout, import flow, and waypoint sharing in a live Minecraft client.
 
 ## Milestone 5 — wider update features
 - [x] Register the Map Pin item and iron-ingot recipe.
@@ -73,7 +73,8 @@
 - [x] Register a craftable Map Stand with custom 3D model, outline/collision shape, item definition, loot table, and English name.
 - [x] Register a craftable Map Shelf with custom 3D model, outline/collision shape, item definition, loot table, and English name.
 - [x] Add a craftable Map Frame item that places a vanilla Item Frame entity, preserving vanilla filled-map display, rotation, and persistence.
-- [ ] Exploration statistics and multiplayer sharing rules.
+- [x] Add server-validated waypoint sharing to an online player who has the same map in a held Map Book.
+- [ ] Exploration statistics and broader multiplayer sharing rules.
 
 ## Release gate
 A release candidate requires a successful clean build, automated tests, resource validation, and an artifact inspection. In-game UI and interaction features also require a live-client test. Never label a source-only commit as a playable mod.

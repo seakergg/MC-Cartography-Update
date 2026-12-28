@@ -53,5 +53,21 @@
   "tooltip.cartography.map_frame": "A reusable frame for displaying filled maps.",
   "message.cartography.map_book.renamed": "Map renamed to %1$s.",
   "message.cartography.map_book.removed": "Map removed from your Map Book.",
-  "message.cartography.map_book.edit_failed": "The Map Book could not be updated."
+  "message.cartography.map_book.edit_failed": "The Map Book could not be updated.",
+  "gui.cartography.waypoint.share_open": "Share waypoint",
+  "gui.cartography.waypoint.share_title": "Share a waypoint",
+  "gui.cartography.waypoint.recipient": "Online player",
+  "gui.cartography.waypoint.recipient_hint": "Enter exact player name",
+  "gui.cartography.waypoint.name": "Waypoint name",
+  "gui.cartography.waypoint.share": "Share",
+  "message.cartography.waypoint.share_invalid": "Waypoint share request is invalid.",
+  "message.cartography.waypoint.share_book_required": "Hold the Map Book containing this waypoint.",
+  "message.cartography.waypoint.share_map_missing": "That map is no longer in your Map Book.",
+  "message.cartography.waypoint.share_failed": "The waypoint could not be read.",
+  "message.cartography.waypoint.share_missing": "That waypoint could not be found.",
+  "message.cartography.waypoint.share_player_unavailable": "That player is not online or cannot receive this share.",
+  "message.cartography.waypoint.share_recipient_needs_map": "%1$s needs the same map in a held Map Book first.",
+  "message.cartography.waypoint.shared": "Shared %1$s with %2$s.",
+  "message.cartography.waypoint.received": "Received waypoint %1$s from %2$s.",
+  "message.cartography.waypoint.share_duplicate": "%1$s already has a waypoint with that name."
 }

@@ -3,6 +3,7 @@ package gg.seakergg.cartography.client.screen;
 import gg.seakergg.cartography.book.BookTier;
 import gg.seakergg.cartography.book.MapBookContents;
 import gg.seakergg.cartography.item.MapBookItem;
+import gg.seakergg.cartography.client.screen.WaypointShareScreen;
 import gg.seakergg.cartography.network.ImportMapPayload;
 import gg.seakergg.cartography.network.ManageMapBookPayload;
 import gg.seakergg.cartography.network.SortInventoryPayload;
@@ -90,6 +91,14 @@ public final class MapBookScreen extends Screen {
         }
 
         MapBookContents.MapEntry selected = selectedMap(contents);
+        if (selected != null && !selected.waypoints().isEmpty()) {
+            this.addRenderableWidget(Button.builder(
+                    Component.translatable("gui.cartography.waypoint.share_open"),
+                    button -> Minecraft.getInstance().gui.setScreen(
+                            new WaypointShareScreen(this.bookInMainHand, selected.mapId(),
+                                    selected.waypoints().get(0).name()))
+            ).bounds(left + 156, top + 184, 136, 18).build());
+        }
         int detailTop = top + 52 + PAGE_SIZE * 20 + 8;
         int controlsTop = this.height - 58 - 26;
         if (selected != null && controlsTop > detailTop + 28) {
