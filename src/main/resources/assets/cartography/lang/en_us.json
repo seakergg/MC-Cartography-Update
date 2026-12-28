@@ -2,6 +2,7 @@
   "item.cartography.map_book": "Map Book",
   "item.cartography.map_pin": "Map Pin",
   "entity.cartography.wayfinder": "Wayfinder",
+  "message.cartography.wayfinder.trade_cooldown": "The Wayfinder is still preparing another map.",
   "gui.cartography.map_book.title": "ATLAS",
   "gui.cartography.map_book.empty": "No maps stored yet.",
   "gui.cartography.map_book.map_details": "Scale %1$s  •  %2$s waypoints",
