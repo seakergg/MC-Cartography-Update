@@ -33,7 +33,7 @@ A vanilla-inspired quality-of-life mod focused on map organization, navigation, 
 ## SeakR wildlife and biome: Verdant Grove
 - Wayfinder recolored with a SeakR palette: deep forest teal, emerald, cyan highlights, and restrained violet accents.
 - Wayfinder drops 1–2 Verdant Leaves instead of ink-related loot.
-- Wayfinders can now breed with Sweet Berries; the breeding AI and juvenile parent-following behavior are both registered. Adults flee more quickly when startled, juveniles cannot trade, and map trades are centred on the Wayfinder's own location. Their head and leaf crest also have more subtle idle motion, while independently animated ears flick and tilt subtly as they listen.
+- Wayfinders can now breed with Sweet Berries; the breeding AI and juvenile parent-following behavior are both registered. Adults flee more quickly when startled, juveniles cannot trade, and map trades are centred on the Wayfinder's own location. Their head and leaf crest also have more subtle idle motion, while independently animated ears flick and tilt subtly as they listen; the ears are attached to the head hierarchy, so they follow its gaze naturally.
 - The Wayfinder model now includes an animated leaf-tipped tail, gentle idle movement, and a subtle body bob while walking.
 - Glow Blossom patches now use 40 placement attempts across a wider 8-block spread, with five patch origins per chunk attempt, adding more varied cyan-green accents through the grove floor.
 - Added a separate vanilla Fern undergrowth feature with its own configured and placed feature, giving the grove a second ground-level plant silhouette.
