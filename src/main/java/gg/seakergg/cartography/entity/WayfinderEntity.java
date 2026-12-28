@@ -41,6 +41,10 @@ import net.minecraft.world.level.storage.ValueOutput;
 public final class WayfinderEntity extends Animal {
     private static final String TRADE_COOLDOWN_KEY = "TrailTradeCooldown";
     private static final int TRADE_COOLDOWN_TICKS = 20 * 60 * 5;
+    private static final int STRUCTURE_MAP_SEARCH_RADIUS = 128;
+    private static final int ORDINARY_MAP_OFFSET = 512;
+    private static final int MIN_MAP_SCALE = 1;
+    private static final int MAP_SCALE_VARIANTS = 3;
     private int tradeCooldown;
 
     private static final List<StructureMapTarget> STRUCTURE_MAP_TARGETS = List.of(
@@ -126,13 +130,13 @@ public final class WayfinderEntity extends Animal {
                 StructureMapTarget target = STRUCTURE_MAP_TARGETS.get(
                         (startIndex + offset) % STRUCTURE_MAP_TARGETS.size());
                 BlockPos structurePos = serverLevel.findNearestMapStructure(
-                        target.structureTag(), this.blockPosition(), 128, true);
+                        target.structureTag(), this.blockPosition(), STRUCTURE_MAP_SEARCH_RADIUS, true);
                 if (structurePos == null) {
                     continue;
                 }
 
                 ItemStack structureMap = MapItem.create(serverLevel,
-                        structurePos.getX(), structurePos.getZ(), (byte) (1 + this.random.nextInt(3)), true, true);
+                        structurePos.getX(), structurePos.getZ(), (byte) (MIN_MAP_SCALE + this.random.nextInt(MAP_SCALE_VARIANTS)), true, true);
                 MapItemSavedData.addTargetDecoration(
                         structureMap, structurePos, "wayfinder_structure", target.decorationType());
                 return structureMap;
@@ -140,9 +144,9 @@ public final class WayfinderEntity extends Animal {
         }
 
         // Ordinary rolls, or worlds with no supported structure in range, retain the randomized-area map.
-        int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
-        int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
-        byte mapScale = (byte) (1 + this.random.nextInt(3));
+        int mapX = this.blockPosition().getX() + this.random.nextInt(ORDINARY_MAP_OFFSET * 2 + 1) - ORDINARY_MAP_OFFSET;
+        int mapZ = this.blockPosition().getZ() + this.random.nextInt(ORDINARY_MAP_OFFSET * 2 + 1) - ORDINARY_MAP_OFFSET;
+        byte mapScale = (byte) (MIN_MAP_SCALE + this.random.nextInt(MAP_SCALE_VARIANTS));
         return MapItem.create(serverLevel, mapX, mapZ, mapScale, false, false);
     }
 
