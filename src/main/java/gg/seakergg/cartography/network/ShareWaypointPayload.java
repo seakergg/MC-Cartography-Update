@@ -11,6 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -37,10 +38,10 @@ public record ShareWaypointPayload(boolean bookInMainHand, String mapId,
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) ->
-                share(context.player(), payload));
+                share(context.player(), context.server(), payload));
     }
 
-    private static void share(ServerPlayer sender, ShareWaypointPayload payload) {
+    private static void share(ServerPlayer sender, MinecraftServer server, ShareWaypointPayload payload) {
         if (payload.mapId() == null || payload.mapId().isBlank() || payload.mapId().length() > 256
                 || payload.waypointName() == null || payload.waypointName().isBlank()
                 || payload.waypointName().length() > 48
@@ -77,8 +78,8 @@ public record ShareWaypointPayload(boolean bookInMainHand, String mapId,
             return;
         }
 
-        ServerPlayer recipient = sender.getServer().getPlayerList().getPlayers().stream()
-                .filter(player -> player.getGameProfile().getName()
+        ServerPlayer recipient = server.getPlayerList().getPlayers().stream()
+                .filter(player -> player.getGameProfile().name()
                         .equalsIgnoreCase(payload.recipientName()))
                 .findFirst().orElse(null);
         if (recipient == null || recipient == sender) {
