@@ -91,7 +91,7 @@ public record ShareWaypointPayload(boolean bookInMainHand, String mapId,
         if (recipientBook == null) {
             sender.sendSystemMessage(Component.translatable(
                     "message.cartography.waypoint.share_recipient_needs_map",
-                    recipient.getGameProfile().getName()));
+                    recipient.getGameProfile().name()));
             return;
         }
 
@@ -101,14 +101,14 @@ public record ShareWaypointPayload(boolean bookInMainHand, String mapId,
             recipient.containerMenu.broadcastChanges();
             sender.sendSystemMessage(Component.translatable(
                     "message.cartography.waypoint.shared", waypoint.name(),
-                    recipient.getGameProfile().getName()));
+                    recipient.getGameProfile().name()));
             recipient.sendSystemMessage(Component.translatable(
                     "message.cartography.waypoint.received", waypoint.name(),
-                    sender.getGameProfile().getName()));
+                    sender.getGameProfile().name()));
         } catch (IllegalArgumentException | IllegalStateException exception) {
             sender.sendSystemMessage(Component.translatable(
                     "message.cartography.waypoint.share_duplicate",
-                    recipient.getGameProfile().getName()));
+                    recipient.getGameProfile().name()));
         }
     }
 
