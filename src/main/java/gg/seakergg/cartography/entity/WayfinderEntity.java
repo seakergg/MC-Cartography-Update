@@ -2,7 +2,6 @@ package gg.seakergg.cartography.entity;
 
 import gg.seakergg.cartography.item.MapBookItems;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -77,9 +76,6 @@ public final class WayfinderEntity extends Animal {
             return InteractionResult.SUCCESS;
         }
         if (this.tradeCooldown > 0) {
-            player.displayClientMessage(Component.translatable(
-                    "message.cartography.wayfinder.trade_cooldown"
-            ), true);
             return InteractionResult.CONSUME;
         }
 
@@ -90,8 +86,9 @@ public final class WayfinderEntity extends Animal {
         // Each trade creates a filled map centred on a different nearby region.
         int mapX = this.blockPosition().getX() + this.random.nextInt(1025) - 512;
         int mapZ = this.blockPosition().getZ() + this.random.nextInt(1025) - 512;
+        byte mapScale = (byte) (1 + this.random.nextInt(3));
         ItemStack map = MapItem.create((ServerLevel) this.level(), mapX, mapZ,
-                (byte) 2, false, false);
+                mapScale, false, false);
         if (!player.getInventory().add(map)) {
             player.spawnAtLocation((ServerLevel) this.level(), map);
         }
