@@ -69,5 +69,6 @@
   "message.cartography.waypoint.share_recipient_needs_map": "%1$s needs the same map in a held Map Book first.",
   "message.cartography.waypoint.shared": "Shared %1$s with %2$s.",
   "message.cartography.waypoint.received": "Received waypoint %1$s from %2$s.",
-  "message.cartography.waypoint.share_duplicate": "%1$s already has a waypoint with that name."
+  "message.cartography.waypoint.share_duplicate": "%1$s already has a waypoint with that name.",
+  "gui.cartography.waypoint.choose": "Waypoint to share"
 }
