@@ -96,7 +96,7 @@ public final class MapBookScreen extends Screen {
                     Component.translatable("gui.cartography.waypoint.share_open"),
                     button -> Minecraft.getInstance().gui.setScreen(
                             new WaypointShareScreen(this.bookInMainHand, selected.mapId(),
-                                    selected.waypoints().get(0).name()))
+                                    selected.waypoints()))
             ).bounds(left + 156, top + 184, 136, 18).build());
         }
         int detailTop = top + 52 + PAGE_SIZE * 20 + 8;
